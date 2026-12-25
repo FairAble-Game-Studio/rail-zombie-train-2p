@@ -84,6 +84,10 @@ body.land #selInfo{display:none}
 .bar span{width:20px}.bar i{flex:1;height:7px;border-radius:4px;background:#ffffff2a;overflow:hidden;display:block;min-width:70px}
 .bar i u{display:block;height:100%;border-radius:4px}
 .bar.fuel i u{background:linear-gradient(90deg,#ffb300,#ffe082)}.bar.rea i u{background:linear-gradient(90deg,#00b0ff,#80f0ff)}.bar.hp i u{background:linear-gradient(90deg,#ff5252,#ff8a80)}
+.bar.food i u{background:linear-gradient(90deg,#66bb6a,#c5e1a5)}.bar.food.empty span{animation:foodblink .6s infinite alternate}
+@keyframes foodblink{from{opacity:1}to{opacity:.2}}
+.bt.act.pulse{animation:actpulse .7s infinite alternate}
+@keyframes actpulse{from{box-shadow:0 0 0 0 #ffd54a00;transform:scale(1)}to{box-shadow:0 0 16px 6px #ffd54acc;transform:scale(1.06)}}
 .pane .msg{position:absolute;left:50%;transform:translateX(-50%);top:34%;width:92%;text-align:center;font-size:17px;font-weight:900;text-shadow:0 2px 6px #000,0 0 12px #000;transition:opacity .3s;opacity:0}
 .pane .msg.show{opacity:1}
 .pane .cnt{position:absolute;left:0;right:0;top:26%;text-align:center;font-size:64px;font-weight:900;color:#ff5252;text-shadow:0 3px 0 #000,0 0 24px #ff1744;display:none}

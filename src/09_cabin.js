@@ -387,8 +387,8 @@ function dropInteriors(t) {
 
 // ---------------- CABIN STATE / ENTER / EXIT ----------------
 const CABIN_CSS = [
-'.bt.wlk{left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:118px;height:58px;background:rgba(255,160,0,.92);font-size:14px;border-color:#fff3c4;z-index:3}',
-'body.split .bt.wlk{width:96px;height:46px;font-size:12px}',
+'.bt.wlk{left:50%;transform:translateX(-50%);bottom:calc(146px + env(safe-area-inset-bottom));width:118px;height:58px;background:rgba(255,160,0,.92);font-size:14px;border-color:#fff3c4;z-index:3}',
+'body.split .bt.wlk{width:96px;height:46px;font-size:12px;bottom:calc(118px + env(safe-area-inset-bottom))}',
 '.pane.cab .btns .bt:not(.pau):not(.flp):not(.cam){display:none!important}',
 '.pane .cabui{position:absolute;inset:0;pointer-events:none;display:none}',
 '.pane.cab .cabui{display:block}',

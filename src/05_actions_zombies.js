@@ -16,8 +16,11 @@ function actAction(t) {
   if (!t || !G.started) return;
   if (G.mode === 3) {
     const [sv, d] = nearestSurvivor(t);
-    if (sv && d < 45) { rescue(t, sv); return; }
-    if (t.nearDepot) { if (Math.abs(t.v) > 3) paneMsg(t, '⛽ หยุดรถก่อนเพื่อเติมน้ำมัน!', 1.4); else { t.fuel = t.fuelMax || 100; t.reactor = Math.min(t.reactorMax || 100, t.reactor + 25); SFX.coin(); paneMsg(t, '⛽ เติมน้ำมันเต็มถัง!', 1.4); } return; }
+    const rescued = !!(sv && d < 45);
+    if (rescued) rescue(t, sv);
+    if (t.nearDepot) { if (Math.abs(t.v) > 12) { t.food = 100; if (!rescued) paneMsg(t, '🍖 เติมเสบียงอาหารเต็มแล้ว! · ⛽ ชะลอรถอีกนิดเพื่อเติมน้ำมัน!', 1.6); } else { t.fuel = t.fuelMax || 100; t.food = 100; t.reactor = Math.min(t.reactorMax || 100, t.reactor + 30); SFX.coin(); paneMsg(t, (rescued ? '🙋 ช่วยผู้รอดชีวิตแล้ว! + ' : '') + '⛽ เติมน้ำมันเต็มถัง! 🍖 เติมเสบียงอาหารเต็มแล้ว!', 1.6); } return; }
+    if (t.nearFoodStop) { t.food = 100; SFX.coin(); paneMsg(t, (rescued ? '🙋 ช่วยผู้รอดชีวิตแล้ว! + ' : '') + '🍖 เติมเสบียงอาหารเต็มแล้ว!', 1.6); return; }
+    if (rescued) return;
     if (sv) paneMsg(t, '🙋 ผู้รอดชีวิตอยู่ข้างหน้าอีก ' + Math.round(d) + ' ม. ชะลอรถแล้วกดรับ', 1.8); else paneMsg(t, '⛽ ไปที่สถานีเติมน้ำมันเพื่อเติมน้ำมัน', 1.5);
     return;
   }

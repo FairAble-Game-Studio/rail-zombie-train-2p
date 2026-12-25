@@ -6,7 +6,7 @@ function laneOffset(l) { return (l - (G.lanes - 1) / 2) * LANE_W; }
 function makeTrain(opt) {
   const T = TRAINS[opt.train];
   const t = { id: opt.id, name: opt.name, kind: opt.kind, lane: opt.lane, T, ti: opt.train, s: opt.s || 0, v: 0, dist: 0, cars: [], nCars: opt.nCars, group: new THREE.Group(),
-    fuel: 100, reactor: 100, hp: T.hp, maxHp: T.hp, coins: 0, stars: 0, pax: 0, stops: 0, surv: [], buffs: {}, score: 0, finished: false, finishT: 0,
+    fuel: 100, food: 100, foodWarn: 0, reactor: 100, hp: T.hp, maxHp: T.hp, coins: 0, stars: 0, pax: 0, stops: 0, surv: [], buffs: {}, score: 0, finished: false, finishT: 0,
     boost: 0, boostCd: 0, hornCd: 0, fireCd: 0, turretCd: 0, thr: false, brk: false, lap: 0, dwell: 0, lastStation: -1, refuel: 0, dmgT: 0, color: opt.color, ai: opt.kind === 'ai', remote: opt.kind === 'remote', abilityT: 0, shieldFlash: 0, dead: false, netS: 0, netV: 0, rank: 1, paxTarget: 0, growlT: 0, mineT: 0, cryoT: 0, lightT: 0, emgT: 0 };
   scene.add(t.group);
   rebuildTrainMesh(t);
@@ -38,7 +38,8 @@ function updateTrainPose(t) {
   const lat = laneOffset(t.lane);
   for (const c of t.cars) placeOnTrack(c.mesh, t.s - c.off, lat, 0.45);
 }
-function buff(t, key) { return t.buffs[key] || 0; }
+// survivor buffs pause while the food stock is empty (zombie mode)
+function buff(t, key) { if (G.mode === 3 && t.food != null && t.food <= 0 && t.surv && t.surv.length) return 0; return t.buffs[key] || 0; }
 function applyAbility(t, ab) {
   const A = SURV[ab]; const k = A.key, v = A.val;
   const add = (kk, vv) => { t.buffs[kk] = (t.buffs[kk] || 0) + vv; };
@@ -221,10 +222,22 @@ function stationCheck(t, dt) {
   } else if (near < 0) { t.dwell = 0; if (t.lastStation >= 0 && FEATURES.stations.every((st, i) => Math.abs(wrapDelta(t.s - st.s)) >= 30)) t.lastStation = -1; }
   else t.dwell = 0;
 }
+// true if ANY point of the (long) train (front, middle, rear) is alongside position s: s within [rear - pad, front + pad]
+function trainNearS(t, s, pad) { const rel = wrapDelta(s - t.s); return rel <= pad && rel >= -(trainLen(t) + pad); }
 function depotCheck(t, dt) {
-  let near = false; for (const d of FEATURES.depots) if (Math.abs(wrapDelta(t.s - d.s)) < 22) near = true;
+  let near = false; for (const d of FEATURES.depots) if (trainNearS(t, d.s, 35)) near = true;
   t.nearDepot = near;
-  if (near && Math.abs(t.v) < 3) { const before = t.fuel; t.fuel = Math.min(t.fuelMax || 100, t.fuel + dt * 28); t.reactor = Math.min(t.reactorMax || 100, t.reactor + dt * 15); if (t.kind === 'local' && before < 99 && Math.floor(G.time * 2) !== Math.floor((G.time - dt) * 2)) paneMsg(t, '⛽ กำลังเติมน้ำมัน...', 0.6); }
+  let nearSt = false; for (const st of FEATURES.stations) if (trainNearS(t, st.s, 35)) nearSt = true;
+  t.nearFoodStop = near || nearSt;
+  const slow = Math.abs(t.v) < 12;
+  if (near && slow) { const before = t.fuel; t.fuel = Math.min(t.fuelMax || 100, t.fuel + dt * 28); t.reactor = Math.min(t.reactorMax || 100, t.reactor + dt * 15); if (t.kind === 'local' && before < 99 && Math.floor(G.time * 2) !== Math.floor((G.time - dt) * 2)) paneMsg(t, '⛽ กำลังเติมน้ำมัน...', 0.6); }
+  // food stock: survivors eat gently over time
+  if (t.food == null) t.food = 100;
+  const eat = (0.25 + t.surv.length * 0.08) / (1 + (t.buffs.chef || 0) + (t.buffs.farmer || 0));
+  t.food = Math.max(0, t.food - dt * eat);
+  if (t.nearFoodStop && slow && t.food < 100) { const wasLow = t.food < 99.5; t.food = 100; if (t.kind === 'local' && wasLow && t.foodShown !== 1) { t.foodShown = 1; paneMsg(t, '🍖 เติมเสบียงอาหารเต็มแล้ว!', 1.4); } }
+  if (!t.nearFoodStop || !slow) t.foodShown = 0;
+  if (t.food <= 0) { t.foodWarn = (t.foodWarn || 0) - dt; if (t.foodWarn <= 0) { t.foodWarn = 6; if (t.kind === 'local') paneMsg(t, '🍖 เสบียงอาหารหมด! แวะสถานีเติมอาหาร!', 2.2); } } else t.foodWarn = 0;
 }
 function finishCheck(t) {
   const order = G.trains.slice().sort((a, b) => (a.finished ? a.finishT : 1e9) - (b.finished ? b.finishT : 1e9) || b.dist - a.dist);

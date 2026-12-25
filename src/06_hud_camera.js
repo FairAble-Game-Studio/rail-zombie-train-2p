@@ -10,7 +10,7 @@ function setupHud() {
       '<div class="btns">' +
       '<button class="bt thr" data-b="thr">↑<br>เร่ง</button><button class="bt brk" data-b="brk">↓<br>เบรก</button><button class="bt bst" data-b="bst">⚡<br>บูสต์</button>' +
       '<button class="bt hrn" data-b="hrn">📯<br>แตร</button>' +
-      '<button class="bt act" data-b="act">' + (zom ? '🙋 รับคน<br>⛽ เติมน้ำมัน' : G.mode === 1 ? '🏁<br>เชียร์' : '🧳 รับส่ง<br>ผู้โดยสาร') + '</button>' +
+      '<button class="bt act" data-b="act">' + (zom ? '🙋 รับคน<br>⛽ น้ำมัน 🍖 อาหาร' : G.mode === 1 ? '🏁<br>เชียร์' : '🧳 รับส่ง<br>ผู้โดยสาร') + '</button>' +
       (zom ? '<button class="bt rea" data-b="rea">⚡ รีแอกเตอร์<br>ชาร์จ</button><button class="bt fir" data-b="fir">🔫<br>ยิงซอมบี้</button>' : '') +
       '<button class="bt cam" data-b="cam">🎥</button>' + (p === 0 ? '<button class="bt pau" data-b="pau">⏸</button>' : '') +
       '<button class="bt flp" data-b="flp">🔄 หมุนจอ P2</button></div>' + (p === 0 && n === 1 ? '<canvas id="mini" width="92" height="92"></canvas>' : '') +
@@ -83,6 +83,7 @@ function updateHud() {
       h += '<div class="bar fuel"><span>⛽</span><i><u style="width:' + clamp(t.fuel / (t.fuelMax || 100) * 100, 0, 100) + '%"></u></i></div>';
       h += '<div class="bar rea"><span>⚡</span><i><u style="width:' + clamp(t.reactor / (t.reactorMax || 100) * 100, 0, 100) + '%"></u></i></div>';
       h += '<div class="bar hp"><span>❤️</span><i><u style="width:' + clamp(t.hp / t.maxHp * 100, 0, 100) + '%"></u></i></div>';
+      h += '<div class="bar food' + ((t.food || 0) <= 0 ? ' empty' : '') + '"><span>🍖</span><i><u style="width:' + clamp((t.food == null ? 100 : t.food), 0, 100) + '%"></u></i></div>';
     } else if (G.mode === 0 || G.mode === 2) {
       let nd = 1e9; for (const st of FEATURES.stations) { const d = wrapDelta(st.s - t.s); if (d > -25 && d < nd) nd = d; }
       h += '<div class="ln"><span>🚉 สถานีถัดไป ' + (nd < 1e8 ? Math.max(0, Math.round(nd)) + ' ม.' : '') + '</span></div>';
@@ -90,7 +91,7 @@ function updateHud() {
     if (top._h !== h) { top.innerHTML = h; top._h = h; }
     // action button hint
     const act = document.querySelector('.pane[data-p="' + p + '"] .bt.act');
-    if (act && G.mode === 3) { const [sv, d] = nearestSurvivor(t); act.style.borderColor = (sv && d < 45) || t.nearDepot ? '#ffd54a' : ''; }
+    if (act && G.mode === 3) { const [sv, d] = nearestSurvivor(t); act.style.borderColor = (sv && d < 45) || t.nearDepot || t.nearFoodStop ? '#ffd54a' : ''; act.classList.toggle('pulse', !!(t.nearDepot || t.nearFoodStop)); }
   });
   drawMini();
 }
