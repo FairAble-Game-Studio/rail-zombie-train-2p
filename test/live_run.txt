@@ -1,0 +1,103 @@
+PASS 375x667: #bMake "🌐 สร้างห้องออนไลน์" fully visible & tappable without scrolling ({'t': 618, 'b': 654, 'l': 14, 'r': 184.5, 'txt': '🌐 สร้างห้องออนไลน์', 'hit': True}, 667)
+PASS 375x667: #bJoin "🔑 ใส่รหัสห้อง" fully visible & tappable without scrolling ({'t': 618, 'b': 654, 'l': 190.5, 'r': 361, 'txt': '🔑 ใส่รหัสห้อง', 'hit': True}, 667)
+PASS 375x667: #b1p "🤖 เล่น 1 คน" fully visible & tappable without scrolling ({'t': 572, 'b': 613, 'l': 136.4, 'r': 244, 'txt': '🤖 เล่น 1 คน', 'hit': True}, 667)
+PASS 375x667: #b2p "👫 2 คนจอเดียว" fully visible & tappable without scrolling ({'t': 572, 'b': 613, 'l': 250, 'r': 361, 'txt': '👫 2 คนจอเดียว', 'hit': True}, 667)
+PASS 375x667: #bTut "🎓 คนเล่นมือใหม่" fully visible & tappable without scrolling ({'t': 572, 'b': 613, 'l': 14, 'r': 130.4, 'txt': '🎓 คนเล่นมือใหม่', 'hit': True}, 667)
+PASS 375x667: 4 modes, 5 worlds, 4 tracks, 8 trains, 50 unique survivor abilities [4, 5, 4, 8, 50, 50]
+PASS 375x667: tapping 🔑 ใส่รหัสห้อง opens the 4-letter code box [True, 4]
+PASS 390x844: #bMake "🌐 สร้างห้องออนไลน์" fully visible & tappable without scrolling ({'t': 795, 'b': 831, 'l': 14, 'r': 192, 'txt': '🌐 สร้างห้องออนไลน์', 'hit': True}, 844)
+PASS 390x844: #bJoin "🔑 ใส่รหัสห้อง" fully visible & tappable without scrolling ({'t': 795, 'b': 831, 'l': 198, 'r': 376, 'txt': '🔑 ใส่รหัสห้อง', 'hit': True}, 844)
+PASS 390x844: #b1p "🤖 เล่น 1 คน" fully visible & tappable without scrolling ({'t': 749, 'b': 790, 'l': 136.7, 'r': 253.3, 'txt': '🤖 เล่น 1 คน', 'hit': True}, 844)
+PASS 390x844: #b2p "👫 2 คนจอเดียว" fully visible & tappable without scrolling ({'t': 749, 'b': 790, 'l': 259.3, 'r': 376, 'txt': '👫 2 คนจอเดียว', 'hit': True}, 844)
+PASS 390x844: #bTut "🎓 คนเล่นมือใหม่" fully visible & tappable without scrolling ({'t': 749, 'b': 790, 'l': 14, 'r': 130.7, 'txt': '🎓 คนเล่นมือใหม่', 'hit': True}, 844)
+PASS 390x844: 4 modes, 5 worlds, 4 tracks, 8 trains, 50 unique survivor abilities [4, 5, 4, 8, 50, 50]
+PASS 390x844: tapping 🔑 ใส่รหัสห้อง opens the 4-letter code box [True, 4]
+PASS 667x375: #bMake "🌐 สร้างห้องออนไลน์" fully visible & tappable without scrolling ({'t': 335, 'b': 367, 'l': 336.5, 'r': 492.3, 'txt': '🌐 สร้างห้องออนไลน์', 'hit': True}, 375)
+PASS 667x375: #bJoin "🔑 ใส่รหัสห้อง" fully visible & tappable without scrolling ({'t': 335, 'b': 367, 'l': 498.3, 'r': 654, 'txt': '🔑 ใส่รหัสห้อง', 'hit': True}, 375)
+PASS 667x375: #b1p "🤖 เล่น 1 คน" fully visible & tappable without scrolling ({'t': 335, 'b': 367, 'l': 124.6, 'r': 223.8, 'txt': '🤖 เล่น 1 คน', 'hit': True}, 375)
+PASS 667x375: #b2p "👫 2 คนจอเดียว" fully visible & tappable without scrolling ({'t': 335, 'b': 367, 'l': 229.8, 'r': 330.5, 'txt': '👫 2 คนจอเดียว', 'hit': True}, 375)
+PASS 667x375: #bTut "🎓 คนเล่นมือใหม่" fully visible & tappable without scrolling ({'t': 335, 'b': 367, 'l': 13, 'r': 118.6, 'txt': '🎓 คนเล่นมือใหม่', 'hit': True}, 375)
+PASS 667x375: 4 modes, 5 worlds, 4 tracks, 8 trains, 50 unique survivor abilities [4, 5, 4, 8, 50, 50]
+PASS 667x375: tapping 🔑 ใส่รหัสห้อง opens the 4-letter code box [True, 4]
+PASS 844x390: #bMake "🌐 สร้างห้องออนไลน์" fully visible & tappable without scrolling ({'t': 350, 'b': 382, 'l': 425, 'r': 625, 'txt': '🌐 สร้างห้องออนไลน์', 'hit': True}, 390)
+PASS 844x390: #bJoin "🔑 ใส่รหัสห้อง" fully visible & tappable without scrolling ({'t': 350, 'b': 382, 'l': 631, 'r': 831, 'txt': '🔑 ใส่รหัสห้อง', 'hit': True}, 390)
+PASS 844x390: #b1p "🤖 เล่น 1 คน" fully visible & tappable without scrolling ({'t': 350, 'b': 382, 'l': 150.3, 'r': 281.7, 'txt': '🤖 เล่น 1 คน', 'hit': True}, 390)
+PASS 844x390: #b2p "👫 2 คนจอเดียว" fully visible & tappable without scrolling ({'t': 350, 'b': 382, 'l': 287.7, 'r': 419, 'txt': '👫 2 คนจอเดียว', 'hit': True}, 390)
+PASS 844x390: #bTut "🎓 คนเล่นมือใหม่" fully visible & tappable without scrolling ({'t': 350, 'b': 382, 'l': 13, 'r': 144.3, 'txt': '🎓 คนเล่นมือใหม่', 'hit': True}, 390)
+PASS 844x390: 4 modes, 5 worlds, 4 tracks, 8 trains, 50 unique survivor abilities [4, 5, 4, 8, 50, 50]
+PASS 844x390: tapping 🔑 ใส่รหัสห้อง opens the 4-letter code box [True, 4]
+PASS train Shinkansen Bullet Train length 8: articulated units = 10 (carriages 8 >= 8) [8, 10, 'Shinkansen Bullet Train', 10]
+PASS train Shinkansen Bullet Train length 10: articulated units = 12 (carriages 10 >= 8) [10, 12, 'Shinkansen Bullet Train', 12]
+PASS train Shinkansen Bullet Train length 12: articulated units = 14 (carriages 12 >= 8) [12, 14, 'Shinkansen Bullet Train', 14]
+PASS train Classic Steam Locomotive length 8: articulated units = 10 (carriages 8 >= 8) [8, 10, 'Classic Steam Locomotive', 10]
+PASS train Classic Steam Locomotive length 10: articulated units = 12 (carriages 10 >= 8) [10, 12, 'Classic Steam Locomotive', 12]
+PASS train Classic Steam Locomotive length 12: articulated units = 14 (carriages 12 >= 8) [12, 14, 'Classic Steam Locomotive', 14]
+PASS train Armored Zombie-Buster Train length 8: articulated units = 10 (carriages 8 >= 8) [8, 10, 'Armored Zombie-Buster Train', 10]
+PASS train Armored Zombie-Buster Train length 10: articulated units = 12 (carriages 10 >= 8) [10, 12, 'Armored Zombie-Buster Train', 12]
+PASS train Armored Zombie-Buster Train length 12: articulated units = 14 (carriages 12 >= 8) [12, 14, 'Armored Zombie-Buster Train', 14]
+PASS train Cyber Maglev length 8: articulated units = 10 (carriages 8 >= 8) [8, 10, 'Cyber Maglev', 10]
+PASS train Cyber Maglev length 10: articulated units = 12 (carriages 10 >= 8) [10, 12, 'Cyber Maglev', 12]
+PASS train Cyber Maglev length 12: articulated units = 14 (carriages 12 >= 8) [12, 14, 'Cyber Maglev', 14]
+PASS train Thai Express Diesel length 8: articulated units = 10 (carriages 8 >= 8) [8, 10, 'Thai Express Diesel', 10]
+PASS train Thai Express Diesel length 10: articulated units = 12 (carriages 10 >= 8) [10, 12, 'Thai Express Diesel', 12]
+PASS train Thai Express Diesel length 12: articulated units = 14 (carriages 12 >= 8) [12, 14, 'Thai Express Diesel', 14]
+PASS train Heavy Freight Giant length 8: articulated units = 10 (carriages 8 >= 8) [8, 10, 'Heavy Freight Giant', 10]
+PASS train Heavy Freight Giant length 10: articulated units = 12 (carriages 10 >= 8) [10, 12, 'Heavy Freight Giant', 12]
+PASS train Heavy Freight Giant length 12: articulated units = 14 (carriages 12 >= 8) [12, 14, 'Heavy Freight Giant', 14]
+PASS train Royal Gold Express length 8: articulated units = 10 (carriages 8 >= 8) [8, 10, 'Royal Gold Express', 10]
+PASS train Royal Gold Express length 10: articulated units = 12 (carriages 10 >= 8) [10, 12, 'Royal Gold Express', 12]
+PASS train Royal Gold Express length 12: articulated units = 14 (carriages 12 >= 8) [12, 14, 'Royal Gold Express', 14]
+PASS train Double-Decker Commuter length 8: articulated units = 10 (carriages 8 >= 8) [8, 10, 'Double-Decker Commuter', 10]
+PASS train Double-Decker Commuter length 10: articulated units = 12 (carriages 10 >= 8) [10, 12, 'Double-Decker Commuter', 12]
+PASS train Double-Decker Commuter length 12: articulated units = 14 (carriages 12 >= 8) [12, 14, 'Double-Decker Commuter', 14]
+PASS world Snow Alps + track Loop Track builds (length 2902 m, 6 stations) ['Snow Alps', 'Loop Track', 2902, 6, 5]
+PASS world Snow Alps + track Long Express Line builds (length 4443 m, 6 stations) ['Snow Alps', 'Long Express Line', 4443, 6, 5]
+PASS world Snow Alps + track S-Curve Mountain builds (length 4021 m, 6 stations) ['Snow Alps', 'S-Curve Mountain', 4021, 6, 5]
+PASS world Snow Alps + track River Bridges & Tunnels builds (length 3446 m, 6 stations) ['Snow Alps', 'River Bridges & Tunnels', 3446, 6, 5]
+PASS world Red Desert Canyon + track Loop Track builds (length 2902 m, 6 stations) ['Red Desert Canyon', 'Loop Track', 2902, 6, 5]
+PASS world Red Desert Canyon + track Long Express Line builds (length 4443 m, 6 stations) ['Red Desert Canyon', 'Long Express Line', 4443, 6, 5]
+PASS world Red Desert Canyon + track S-Curve Mountain builds (length 4021 m, 6 stations) ['Red Desert Canyon', 'S-Curve Mountain', 4021, 6, 5]
+PASS world Red Desert Canyon + track River Bridges & Tunnels builds (length 3446 m, 6 stations) ['Red Desert Canyon', 'River Bridges & Tunnels', 3446, 6, 5]
+PASS world Rainforest Jungle + track Loop Track builds (length 2902 m, 6 stations) ['Rainforest Jungle', 'Loop Track', 2902, 6, 5]
+PASS world Rainforest Jungle + track Long Express Line builds (length 4443 m, 6 stations) ['Rainforest Jungle', 'Long Express Line', 4443, 6, 5]
+PASS world Rainforest Jungle + track S-Curve Mountain builds (length 4021 m, 6 stations) ['Rainforest Jungle', 'S-Curve Mountain', 4021, 6, 5]
+PASS world Rainforest Jungle + track River Bridges & Tunnels builds (length 3446 m, 6 stations) ['Rainforest Jungle', 'River Bridges & Tunnels', 3446, 6, 5]
+PASS world Night Neon City + track Loop Track builds (length 2902 m, 6 stations) ['Night Neon City', 'Loop Track', 2902, 6, 5]
+PASS world Night Neon City + track Long Express Line builds (length 4443 m, 6 stations) ['Night Neon City', 'Long Express Line', 4443, 6, 5]
+PASS world Night Neon City + track S-Curve Mountain builds (length 4021 m, 6 stations) ['Night Neon City', 'S-Curve Mountain', 4021, 6, 5]
+PASS world Night Neon City + track River Bridges & Tunnels builds (length 3446 m, 6 stations) ['Night Neon City', 'River Bridges & Tunnels', 3446, 6, 5]
+PASS world Apocalypse Wasteland + track Loop Track builds (length 2902 m, 6 stations) ['Apocalypse Wasteland', 'Loop Track', 2902, 6, 5]
+PASS world Apocalypse Wasteland + track Long Express Line builds (length 4443 m, 6 stations) ['Apocalypse Wasteland', 'Long Express Line', 4443, 6, 5]
+PASS world Apocalypse Wasteland + track S-Curve Mountain builds (length 4021 m, 6 stations) ['Apocalypse Wasteland', 'S-Curve Mountain', 4021, 6, 5]
+PASS world Apocalypse Wasteland + track River Bridges & Tunnels builds (length 3446 m, 6 stations) ['Apocalypse Wasteland', 'River Bridges & Tunnels', 3446, 6, 5]
+PASS 🎓 คนเล่นมือใหม่ tutorial opens and starts a guided game 
+PASS Passenger: train drives forward when holding ↑ เร่ง (52.99, 39.5)
+PASS Passenger: stopping at a glowing station boards/drops passengers, earns coins & stars (1, 25, 45, 1)
+PASS Passenger: 0 zombies 0
+PASS Race: 3 AI rival trains race on parallel tracks and make progress (4, [76.06, 42.26, 54.93])
+PASS Race: player progresses along the track 61.22
+PASS Race: live rank shown (อันดับ x/4) P1 🚄🚄 150 กม./ชม.🪙 0⭐ 0🏁 อันดับ 2/41%
+PASS Zombie: player starts on the train with 3...2...1 countdown ['3|block', '2|block', '1|block', '🧟 ซอมบี้บุกโลก!!|block']
+PASS Zombie: countdown ends with 🧟 ซอมบี้บุกโลก!! and the horde starts ('🧟 ซอมบี้บุกโลก!!', 27)
+PASS Zombie: fuel & reactor bars drain while driving (shown in HUD) (97.28, 96.91)
+PASS Zombie: zombies chase the train (alive zombies present while driving) 14
+PASS Zombie: ⚡ รีแอกเตอร์ button recharges the on-board electric reactor 55
+PASS Zombie: stopping at ⛽ fuel depot refuels the train 44.49
+PASS Zombie: 🙋 rescuing survivors adds them from the 50-ability catalog and applies real buffs (3, ['ผู้วางกับระเบิด (Mine Layer)', 'ยามหอสังเกตการณ์ (Lookout)', 'นักขว้างระเบิดลาวา (Lava Bomber)'], {'mine': 1, 'lookout': 0.1, 'lava': 1})
+PASS Zombie: ability popup shows ✨ ได้ทีมใหม่ ✨ ได้ทีมใหม่: 🌋 นักขว้างระเบิดลาวา (Lava Bomber) · ระเบิดลาวาเป็นวงกว้าง
+PASS Zombie: 🔫 turret fire shoots and hits chasing zombies (0, 8, 0, 8)
+PASS 2P 844x390: split-screen with 2 local trains ('2p', [[0, 0, 422, 390], [422, 0, 422, 390]])
+PASS 2P 844x390: both players drive their own trains [18.6, 17.359999999999996]
+PASS 2P 844x390: 🔄 หมุนจอ P2 flips the P2 view 
+PASS 2P 844x390: flipping again restores P2 view 
+PASS 2P 390x844: split-screen with 2 local trains ('2p', [[0, 422, 390, 422], [0, 0, 390, 422]])
+PASS 2P 390x844: both players drive their own trains [16.677633449999988, 15.565791219999985]
+PASS 2P 390x844: 🔄 หมุนจอ P2 flips the P2 view 
+PASS 2P 390x844: flipping again restores P2 view 
+PASS Online: 🌐 สร้างห้องออนไลน์ creates a room and connects to Supabase Realtime ('98C2', True, '98C2')
+PASS Online: 🔑 ใส่รหัสห้อง joins the host room (2 players in roster) (2, 1)
+PASS Online: host starts, guest enters the same game with the remote train ('play', 'online', 1)
+PASS Online: remote train position syncs over broadcast [52.658363921303526]
+PASS 0 external requests (no CDN) []
+PASS 0 console/page errors []
+RESULT ALL PASS
