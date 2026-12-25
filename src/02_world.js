@@ -143,7 +143,7 @@ function labelSprite(text, color, scale) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, fog: false })); s.scale.set(scale || 34, (scale || 34) / 4, 1); s.renderOrder = 5; return s;
 }
 function buildFeatures(lanes, mode) {
-  FEATURES.stations = []; FEATURES.depots = []; FEATURES.boosts = []; FEATURES.survivors = [];
+  FEATURES.stations = []; FEATURES.depots = []; FEATURES.boosts = []; FEATURES.survivors = []; FEATURES.markets = [];
   const L = TRACK.len, f = {}, laneSpan = lanes * LANE_W;
   const side = laneSpan / 2 + 2;
   const nSt = mode === 1 ? 2 : 6;
@@ -193,6 +193,32 @@ function buildFeatures(lanes, mode) {
     for (const sd of [-1, 1]) { const p = box(1, 14, 1, 0xffffff); p.position.set(sd * (laneSpan / 2 + 2), 7, 0); gate.add(p); }
     const top = box(laneSpan + 5, 2.4, 1, 0x111111); top.position.y = 14; gate.add(top);
     const lb = labelSprite('🏁 เส้นชัย FINISH', 'rgba(20,20,20,.85)', 22); lb.position.y = 19; gate.add(lb); worldRoot.add(gate);
+  }
+  if (mode === 3) {
+    // 🛒 supermarkets: 5 bright green/teal storefronts on the depot side, between depots
+    for (let i = 0; i < 5; i++) {
+      const s = (i + 0.62) / 5 * L + L / 10;
+      FEATURES.markets.push({ s });
+      trackAt(s, f);
+      const g = new THREE.Group(); g.position.set(f.x - f.nx * (side + 13), f.y, f.z - f.nz * (side + 13)); g.rotation.y = Math.atan2(f.tx, f.tz) - Math.PI / 2;
+      const pad = box(30, 0.4, 22, 0xb0bec5); pad.position.y = 0.2; g.add(pad);
+      const bld = box(22, 8, 14, 0x00897b); bld.position.set(0, 4.2, -2); g.add(bld);
+      const roof = box(23.5, 0.8, 15.5, 0x004d40); roof.position.set(0, 8.6, -2); g.add(roof);
+      const band = box(22.4, 1.2, 14.4, new THREE.MeshBasicMaterial({ color: 0xfff176 })); band.position.set(0, 7.4, -2); g.add(band);
+      // glass storefront facing the track (+z local)
+      const glass = box(16, 4.6, 0.3, new THREE.MeshBasicMaterial({ color: 0xb2fff2 })); glass.position.set(-1.5, 2.6, 5.1); g.add(glass);
+      const door = box(3.2, 4.4, 0.4, new THREE.MeshBasicMaterial({ color: 0x69f0ae })); door.position.set(8, 2.4, 5.15); g.add(door);
+      for (let k = 0; k < 8; k++) { const aw = box(2.75, 0.35, 3.2, k % 2 ? 0xffffff : 0x00bfa5); aw.position.set(-9.6 + k * 2.75, 5.3, 6.4); aw.rotation.x = 0.25; g.add(aw); }
+      const sign = labelSprite('🛒 SUPERMARKET', 'rgba(0,105,92,.95)', 26); sign.position.set(0, 11.2, 4); g.add(sign);
+      const sign2 = labelSprite('🛒 ซูเปอร์มาร์เก็ต', 'rgba(255,143,0,.95)', 22); sign2.position.set(0, 15.6, 4); g.add(sign2);
+      // shopping cart icon beside the door
+      const cart = new THREE.Group(); const cb = box(2.2, 1.3, 1.5, 0xeceff1); cb.position.y = 1.4; cart.add(cb);
+      for (const [wx, wz] of [[-0.8, 0.6], [0.8, 0.6], [-0.8, -0.6], [0.8, -0.6]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.2, 8), mat(0x212121)); w.rotation.x = Math.PI / 2; w.position.set(wx, 0.3, wz); cart.add(w); }
+      const hnd = box(0.15, 1.4, 0.15, 0x455a64); hnd.position.set(-1.3, 2.2, 0); hnd.rotation.z = -0.4; cart.add(hnd);
+      cart.position.set(-9, 0.4, 8); g.add(cart);
+      const lamp = new THREE.PointLight(0xfff3c4, 900, 60, 1.4); lamp.position.set(0, 9, 8); g.add(lamp);
+      worldRoot.add(g);
+    }
   }
   if (mode === 3) {
     for (let i = 0; i < 22; i++) {

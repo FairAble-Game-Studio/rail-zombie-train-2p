@@ -1,0 +1,39 @@
+PASS portrait track0: supermarkets placed [649.97, 1230.29, 1810.62, 2390.94, 2971.27]
+PASS portrait track1: supermarkets placed [995.22, 1883.81, 2772.39, 3660.98, 4549.57]
+PASS portrait track2: supermarkets placed [900.72, 1704.93, 2509.14, 3313.35, 4117.56]
+PASS portrait track3: supermarkets placed [771.93, 1461.15, 2150.37, 2839.59, 3528.81]
+PASS portrait: fuel drains ~3x slower {'rate_per_s': 0.363, 'expected_new': 0.38, 'old_formula': 1.189, 'ratio_old_new': 3.28, 'v': 29.979}
+PASS portrait: stopped with middle/tail near supermarket -> button shown ({'m': 1230.2914167012807, 'len': 2901.6306997671713}, {'inMarket': False, 'frozen': False, 'x': None, 'z': None, 'bought': [], 'btn': True})
+PASS portrait: button hidden when fast (|v|>=12) {'inMarket': False, 'frozen': False, 'x': None, 'z': None, 'bought': [], 'btn': False}
+PASS portrait: tap 🛒 เข้าซูเปอร์มาร์เก็ต enters (real touch) ('mktbtn', {'inMarket': True, 'frozen': True, 'x': 0, 'z': 8.8, 'bought': [], 'btn': False})
+PASS portrait: freeze badge shown ⏸️ หยุดเวลาไว้ขณะช้อปปิ้ง
+PASS portrait: time freeze 0 drift over 3s (time, fuel, food, reactor, hp, train, 28 zombies) {'time': (4.933, 4.933), 'fuel': (39.936, 39.936), 'food': (35, 35), 'reactor': (44.7, 44.7), 'hp': (50, 50), 's': (1281.286, 1281.286), 'zombies_same': True}
+PASS portrait: joystick walks player inside supermarket ({'inMarket': True, 'frozen': True, 'x': 0, 'z': 8.8, 'bought': [], 'btn': False}, {'inMarket': True, 'frozen': True, 'x': 0, 'z': 6.47, 'bought': [], 'btn': False})
+PASS portrait: buy 🍖 food & ⛽ fuel -> 100% ('mb', 'mb', 100, 100, 70)
+PASS portrait: 🚂 กลับขึ้นรถไฟ returns to train with 100% food/fuel ('mb ret', {'inMarket': False, 'frozen': False, 'x': None, 'z': None, 'bought': [], 'btn': True})
+PASS portrait: time resumes after return (4.983, 5.5, 99.995, 99.938)
+PASS portrait: 0 coins -> free emergency food (100, 0)
+PASS portrait: walking out green exit door returns to train False
+PASS portrait: walkable cabin still works 🧑‍✈️ ห้องคนขับ
+PASS portrait: 2P starts; no markets in non-zombie mode (2, 0)
+PASS landscape track0: supermarkets placed [649.97, 1230.29, 1810.62, 2390.94, 2971.27]
+PASS landscape track1: supermarkets placed [995.22, 1883.81, 2772.39, 3660.98, 4549.57]
+PASS landscape track2: supermarkets placed [900.72, 1704.93, 2509.14, 3313.35, 4117.56]
+PASS landscape track3: supermarkets placed [771.93, 1461.15, 2150.37, 2839.59, 3528.81]
+PASS landscape: fuel drains ~3x slower {'rate_per_s': 0.362, 'expected_new': 0.376, 'old_formula': 1.177, 'ratio_old_new': 3.25, 'v': 29.5505}
+PASS landscape: stopped with middle/tail near supermarket -> button shown ({'m': 1230.2914167012807, 'len': 2901.6306997671713}, {'inMarket': False, 'frozen': False, 'x': None, 'z': None, 'bought': [], 'btn': True})
+PASS landscape: button hidden when fast (|v|>=12) {'inMarket': False, 'frozen': False, 'x': None, 'z': None, 'bought': [], 'btn': False}
+PASS landscape: tap 🛒 เข้าซูเปอร์มาร์เก็ต enters (real touch) ('mktbtn', {'inMarket': True, 'frozen': True, 'x': 0, 'z': 8.8, 'bought': [], 'btn': False})
+PASS landscape: freeze badge shown ⏸️ หยุดเวลาไว้ขณะช้อปปิ้ง
+PASS landscape: time freeze 0 drift over 3s (time, fuel, food, reactor, hp, train, 29 zombies) {'time': (4.833, 4.833), 'fuel': (39.94, 39.94), 'food': (35, 35), 'reactor': (44.72, 44.72), 'hp': (50, 50), 's': (1281.286, 1281.286), 'zombies_same': True}
+PASS landscape: joystick walks player inside supermarket ({'inMarket': True, 'frozen': True, 'x': 0, 'z': 8.8, 'bought': [], 'btn': False}, {'inMarket': True, 'frozen': True, 'x': 0, 'z': 6.47, 'bought': [], 'btn': False})
+PASS landscape: buy 🍖 food & ⛽ fuel -> 100% ('mb', 'mb', 100, 100, 70)
+PASS landscape: 🚂 กลับขึ้นรถไฟ returns to train with 100% food/fuel ('mb ret', {'inMarket': False, 'frozen': False, 'x': None, 'z': None, 'bought': [], 'btn': True})
+PASS landscape: time resumes after return (4.933, 5.6, 99.989, 99.916)
+PASS landscape: 0 coins -> free emergency food (100, 0)
+PASS landscape: walking out green exit door returns to train False
+PASS landscape: walkable cabin still works 🧑‍✈️ ห้องคนขับ
+PASS landscape: 2P starts; no markets in non-zombie mode (2, 0)
+PASS 0 console/page errors []
+PASS 0 external requests []
+RESULT 38 / 38

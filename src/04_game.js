@@ -186,7 +186,7 @@ function updateTrain(t, dt) {
   // resources
   if (G.mode === 3) {
     const save = clamp(buff(t, 'fuel') + buff(t, 'farmer'), 0, 0.6);
-    t.fuel = Math.max(0, t.fuel - dt * (0.35 + Math.abs(t.v) * 0.028) * (1 - save));
+    t.fuel = Math.max(0, t.fuel - dt * (0.11 + Math.abs(t.v) * 0.009) * (1 - save));
     const regen = buff(t, 'reactor') + buff(t, 'solar') + buff(t, 'cargo') * 0;
     t.reactor = clamp(t.reactor - dt * (0.6 + (t.boost > 0 ? 3 : 0)) + dt * regen * 1.2, 0, t.reactorMax || 100);
     t.fuel = Math.min(t.fuel + dt * buff(t, 'cargo') * 0.6, t.fuelMax || 100);

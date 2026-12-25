@@ -45,7 +45,11 @@ function frame(now) {
     renderer.setScissorTest(false); renderer.setViewport(0, 0, VW, VH); renderer.render(scene, cams[0]);
     return;
   }
-  if (!G.paused) {
+  if (!G.paused && typeof marketFrozen === 'function' && marketFrozen()) {
+    // ⏸️ complete time freeze while shopping in a supermarket (solo/local): no clock, trains, zombies, drains or timers advance
+    marketFrame();
+    hudT -= dt; if (hudT <= 0) { hudT = 0.1; updateHud(); }
+  } else if (!G.paused) {
     G.time += dt;
     updateCountdown(dt);
     if (G.mode === 3 && G.started && G.countShown === 0 && G.time > 0) { G.bannerT = (G.bannerT || 0) + dt; if (G.bannerT > 2.2) document.querySelectorAll('.pane .cnt').forEach((e) => { e.style.display = 'none'; }); }

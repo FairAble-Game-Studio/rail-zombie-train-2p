@@ -103,7 +103,7 @@ function drawMini() {
   const X = (p) => W / 2 + (p.x - cx) * sc, Z = (p) => W / 2 + (p.z - cz) * sc;
   TRACK.pts.forEach((p, i) => { if (i % 12) return; if (i === 0) x.moveTo(X(p), Z(p)); else x.lineTo(X(p), Z(p)); }); x.closePath(); x.stroke();
   const dot = (s, col, r) => { const f = trackAt(s, {}); x.fillStyle = col; x.beginPath(); x.arc(X(f), Z(f), r, 0, 7); x.fill(); };
-  FEATURES.stations.forEach((s) => dot(s.s, '#69f0ae', 3)); FEATURES.depots.forEach((s) => dot(s.s, '#ffb300', 3));
+  FEATURES.stations.forEach((s) => dot(s.s, '#69f0ae', 3)); FEATURES.depots.forEach((s) => dot(s.s, '#ffb300', 3)); (FEATURES.markets || []).forEach((s) => { dot(s.s, '#00e5c0', 4.2); });
   G.trains.forEach((t) => dot(t.s, '#' + new THREE.Color(t.color).getHexString(), 4.5));
 }
 // ---------------- CAMERA ----------------
