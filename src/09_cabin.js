@@ -197,10 +197,37 @@ function buildInterior(t, ci) {
     const bl = Math.max(0.6, nxt.off - cabDims(t, nxt).zf - (car.off - d.zb));
     const bel = new THREE.Group(); g.add(bel);
     const z0 = d.zb - bl / 2;
-    const bf = new THREE.Mesh(new THREE.PlaneGeometry(1.3, bl), cabInteriorMat(0x4e443c)); bf.rotation.x = -Math.PI / 2; bf.position.set(0, d.floor - 0.02, z0); bel.add(bf);
-    for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(bl, 2.7), cabInteriorMat(0x3e3a36)); w.rotation.y = Math.PI / 2; w.position.set(sx * 0.66, d.floor + 1.35, z0); bel.add(w); }
-    const bc = new THREE.Mesh(new THREE.PlaneGeometry(1.32, bl), cabInteriorMat(0x55504a)); bc.rotation.x = Math.PI / 2; bc.position.set(0, d.floor + 2.7, z0); bel.add(bc);
+    const GW = 1.2; // gangway half width
+    const mkGang = (fy, tag) => {
+      const bf = new THREE.Mesh(new THREE.PlaneGeometry(GW * 2, bl + 0.3), cabInteriorMat(0x8d8a80)); bf.rotation.x = -Math.PI / 2; bf.position.set(0, fy - 0.01, z0); bel.add(bf);
+      const run = new THREE.Mesh(new THREE.PlaneGeometry(0.7, bl + 0.3), new THREE.MeshBasicMaterial({ color: 0xffc107, side: THREE.DoubleSide })); run.rotation.x = -Math.PI / 2; run.position.set(0, fy + 0.005, z0); bel.add(run);
+      for (const sx of [-1, 1]) {
+        const w = new THREE.Mesh(new THREE.PlaneGeometry(bl + 0.3, 2.7), cabInteriorMat(0x6d6258)); w.rotation.y = Math.PI / 2; w.position.set(sx * GW, fy + 1.35, z0); bel.add(w);
+        const hr = box(0.06, 0.06, bl + 0.3, 0xffd54a); hr.position.set(sx * (GW - 0.05), fy + 1.05, z0); bel.add(hr);
+        // accordion ribs on the bellows sides
+        for (let k = 0; k < 5; k++) { const rb = box(0.05, 2.6, 0.07, 0x3a332e); rb.position.set(sx * (GW - 0.03), fy + 1.3, d.zb - (k + 0.5) * bl / 5); bel.add(rb); }
+      }
+      const bc = new THREE.Mesh(new THREE.PlaneGeometry(GW * 2, bl + 0.3), cabInteriorMat(0x9e958a)); bc.rotation.x = Math.PI / 2; bc.position.set(0, fy + 2.7, z0); bel.add(bc);
+      const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.5, bl * 0.7), new THREE.MeshBasicMaterial({ color: 0xfffde7, side: THREE.DoubleSide })); gl.rotation.x = Math.PI / 2; gl.position.set(0, fy + 2.68, z0); bel.add(gl);
+    };
+    mkGang(d.floor);
+    if (d.dd && cabDims(t, nxt).dd) mkGang(d.deck2);
     for (let k = 0; k < 4; k++) { const rib = box(1.42, 0.06, 0.08, 0x222222); rib.position.set(0, d.floor + 2.68, d.zb - (k + 0.5) * bl / 4); bel.add(rib); }
+  }
+  if (d.kind === 'pax') {
+    const dz = 2.25; // between two seat rows on the left wall, so the aisle can reach it
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 2.35), new THREE.MeshBasicMaterial({ color: 0x2e7d32, side: THREE.DoubleSide }));
+    door.rotation.y = Math.PI / 2; door.position.set(-d.hw + 0.05, d.floor + 1.18, dz); g.add(door);
+    for (const sz of [-1, 1]) { const fr = box(0.08, 2.45, 0.1, 0xffeb3b); fr.position.set(-d.hw + 0.07, d.floor + 1.2, dz + sz * 0.66); g.add(fr); }
+    const ft = box(0.08, 0.1, 1.42, 0xffeb3b); ft.position.set(-d.hw + 0.07, d.floor + 2.4, dz); g.add(ft);
+    const dl = labelSprite('🚪 ทางออก', 'rgba(20,110,40,.92)', 1.5); dl.position.set(-d.hw + 0.12, d.floor + 2.75, dz); dl.rotation.y = Math.PI / 2; g.add(dl);
+    const mat2 = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.3), new THREE.MeshBasicMaterial({ color: 0x66bb6a, side: THREE.DoubleSide })); mat2.rotation.x = -Math.PI / 2; mat2.position.set(-d.hw + 0.5, d.floor + 0.015, dz); g.add(mat2);
+    const doorR = door.clone(); doorR.rotation.y = -Math.PI / 2; doorR.position.x = d.hw - 0.05; g.add(doorR);
+    for (const sz of [-1, 1]) { const fr = box(0.08, 2.45, 0.1, 0xffeb3b); fr.position.set(d.hw - 0.07, d.floor + 1.2, dz + sz * 0.66); g.add(fr); }
+    const ftR = ft.clone(); ftR.position.x = d.hw - 0.07; g.add(ftR);
+    const dlR = labelSprite('🚪 ทางออก', 'rgba(20,110,40,.92)', 1.5); dlR.position.set(d.hw - 0.12, d.floor + 2.75, dz); dlR.rotation.y = -Math.PI / 2; g.add(dlR);
+    const matR = mat2.clone(); matR.position.x = d.hw - 0.5; g.add(matR);
+    g.userData.exitDoor = { x: -d.hw, z: dz };
   }
   if (d.kind === 'cab') buildCabFront(t, g, d);
   if (d.kind === 'pax') buildPaxSeats(t, ci, g, d);
@@ -308,9 +335,9 @@ function buildReactorInterior(t, g, d) {
   const base = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.6, 0.6, 14), mat(0x455a64)); base.position.set(0, fy + 0.3, -2.6); g.add(base);
   const light = new THREE.PointLight(0x40e0ff, 30, 14, 1.4); light.position.set(0, fy + 2.4, -2.6); g.add(light);
   // control console near the front door
-  const con = box(1.8, 1.0, 0.7, 0x263238); con.position.set(0, fy + 0.5, 4.6); g.add(con);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.6), new THREE.MeshBasicMaterial({ color: 0x00e5ff })); scr.position.set(0, fy + 1.25, 4.3); scr.rotation.x = -0.5; g.add(scr);
-  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 5), new THREE.MeshBasicMaterial({ color: [0x76ff03, 0xffea00, 0xff1744, 0x00b0ff][i] })); b.position.set(-0.6 + i * 0.4, fy + 1.03, 4.75); g.add(b); }
+  const con = box(0.7, 1.0, 1.8, 0x263238); con.position.set(-1.08, fy + 0.5, 5.0); g.add(con);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.6), new THREE.MeshBasicMaterial({ color: 0x00e5ff })); scr.position.set(-1.0, fy + 1.25, 5.0); scr.rotation.z = 0.5; scr.rotation.y = Math.PI / 2; g.add(scr);
+  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 5), new THREE.MeshBasicMaterial({ color: [0x76ff03, 0xffea00, 0xff1744, 0x00b0ff][i] })); b.position.set(-1.2, fy + 1.03, 4.4 + i * 0.4); g.add(b); }
   const lb = labelSprite('⚡ ตู้รีแอกเตอร์ไฟฟ้า', 'rgba(0,110,160,.88)', 3.4); lb.position.set(0, fy + 3.4, -2.6); g.add(lb);
   g.userData.reactor = { core, rings, light };
 }
@@ -367,14 +394,18 @@ const CABIN_CSS = [
 '.pane.cab .cabui{display:block}',
 '.cabui .joy{position:absolute;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.16);border:3px solid #ffffff88;pointer-events:auto;touch-action:none}',
 '.cabui .knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,200,60,.9);border:3px solid #fff}',
-'.cabui .cb{position:absolute;pointer-events:auto;border-radius:14px;background:rgba(20,40,70,.84);border:2.5px solid #ffffff77;font-weight:900;font-size:13px;color:#fff;padding:2px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;touch-action:none}',
+'.cabui .cb{position:absolute;pointer-events:auto;z-index:6;border-radius:14px;background:rgba(20,40,70,.84);border:2.5px solid #ffffff77;font-weight:900;font-size:13px;color:#fff;padding:2px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;touch-action:none}',
 '.cabui .cb.on{filter:brightness(1.4);border-color:#ffd54a}',
 '.cabui .jmp{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));width:70px;height:62px;background:rgba(31,138,76,.9)}',
 '.cabui .sit{right:88px;bottom:calc(12px + env(safe-area-inset-bottom));width:84px;height:62px;background:rgba(106,63,181,.9)}',
 '.cabui .greet{right:10px;bottom:calc(82px + env(safe-area-inset-bottom));width:162px;height:50px;background:rgba(224,80,120,.9)}',
 '.cabui .deck{right:10px;bottom:calc(140px + env(safe-area-inset-bottom));width:162px;height:48px;background:rgba(255,179,0,.92);color:#3a2500;display:none}',
 '.cabui .chg{right:10px;bottom:calc(140px + env(safe-area-inset-bottom));width:162px;height:48px;background:rgba(0,151,167,.92);display:none}',
-'.cabui .back{left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top));width:auto;padding:0 12px;height:40px;background:rgba(198,40,40,.92);font-size:14px}',
+'.cabui .back{left:calc(6px + env(safe-area-inset-left));top:calc(78px + env(safe-area-inset-top));width:auto;padding:0 12px;height:42px;background:rgba(198,40,40,.95);font-size:14px;border-color:#fff}',
+'.cabui .exit{left:calc(6px + env(safe-area-inset-left));top:calc(126px + env(safe-area-inset-top));width:auto;padding:0 12px;height:42px;background:rgba(46,125,50,.95);font-size:14px;border-color:#fff}',
+'.cabui .prev{left:50%;margin-left:-128px;bottom:calc(12px + env(safe-area-inset-bottom));width:78px;height:46px;background:rgba(25,118,210,.92);font-size:13px}',
+'.cabui .next{left:50%;margin-left:50px;bottom:calc(12px + env(safe-area-inset-bottom));width:78px;height:46px;background:rgba(25,118,210,.92);font-size:13px}',
+'.cabui .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(62px + env(safe-area-inset-bottom));font-weight:900;font-size:11.5px;color:#fff;text-shadow:0 1px 4px #000;white-space:nowrap;background:rgba(6,14,30,.55);border-radius:8px;padding:1px 8px;display:none}',
 '.cabui .badge{position:absolute;left:50%;transform:translateX(-50%);top:calc(52px + env(safe-area-inset-top));background:rgba(6,14,30,.72);border:2px solid #ffd54a;border-radius:12px;padding:3px 10px;font-weight:900;font-size:12.5px;white-space:nowrap}',
 '.cabui .where{position:absolute;left:50%;transform:translateX(-50%);top:calc(82px + env(safe-area-inset-top));font-weight:900;font-size:12px;text-shadow:0 1px 4px #000;white-space:nowrap;background:rgba(6,14,30,.5);border-radius:8px;padding:1px 8px}',
 'body.split .cabui .joy{width:92px;height:92px;left:8px;bottom:calc(8px + env(safe-area-inset-bottom))}',
@@ -383,7 +414,9 @@ const CABIN_CSS = [
 'body.split .cabui .jmp{width:56px;height:48px}body.split .cabui .sit{right:70px;width:66px;height:48px}',
 'body.split .cabui .greet{width:124px;height:40px;bottom:calc(64px + env(safe-area-inset-bottom))}',
 'body.split .cabui .deck,body.split .cabui .chg{width:124px;height:38px;bottom:calc(108px + env(safe-area-inset-bottom))}',
-'body.split .cabui .back{height:32px;font-size:12px}',
+'body.split .cabui .back,body.split .cabui .exit{height:32px;font-size:11.5px;padding:0 8px}',
+'body.split .cabui .back{top:calc(64px + env(safe-area-inset-top))}body.split .cabui .exit{top:calc(100px + env(safe-area-inset-top))}',
+'body.split .cabui .prev,body.split .cabui .next{width:62px;height:36px;font-size:11px}body.split .cabui .prev{margin-left:-104px}body.split .cabui .next{margin-left:42px}',
 'body.split .cabui .badge{top:calc(42px + env(safe-area-inset-top));font-size:11px}',
 'body.split .cabui .where{top:calc(68px + env(safe-area-inset-top));font-size:10.5px}'
 ].join('\n');
@@ -401,6 +434,8 @@ function cabinHudSetup() {
       '<button class="cb jmp">⤒<br>กระโดด</button><button class="cb sit">💺 นั่งดูวิว</button>' +
       '<button class="cb greet">👋 ทักทายคนบนรถ</button><button class="cb deck">🪜 ขึ้นชั้น 2</button>' +
       '<button class="cb chg">⚡ ชาร์จรีแอกเตอร์</button><button class="cb back">🚂 กลับห้องคนขับ</button>' +
+      '<button class="cb exit">🚪 ออกประตูตู้</button><button class="cb prev">⬅️ ตู้ก่อน</button><button class="cb next">➡️ ตู้ถัดไป</button>' +
+      '<div class="hint">🚪 เดินออกทางประตูสีเขียวข้างตู้ เพื่อออกจากรถไฟ</div>' +
       '<div class="badge">🤖 ออโต้ขับรถไฟ</div><div class="where"></div>';
     pane.appendChild(ui);
     const joy = ui.querySelector('.joy'), knob = ui.querySelector('.knob'); let jid = null;
@@ -410,15 +445,25 @@ function cabinHudSetup() {
     const jup = (e) => { if (e.pointerId !== jid) return; jid = null; knob.style.transform = ''; const C = CAB[p]; if (C) { C.jx = 0; C.jy = 0; } };
     joy.addEventListener('pointerup', jup); joy.addEventListener('pointercancel', jup); joy.addEventListener('lostpointercapture', jup);
     ui.querySelectorAll('.cb').forEach((cb) => {
-      cb.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); audioInit(); cb.classList.add('on'); setTimeout(() => cb.classList.remove('on'), 150);
+      let lastFire = -1e9;
+      const fire = (e) => {
+        if (e.cancelable) e.preventDefault();
+        const now = performance.now(); if (now - lastFire < 350) return; lastFire = now; // pointerdown + click fire once
+        audioInit(); cb.classList.add('on'); setTimeout(() => cb.classList.remove('on'), 150);
         if (cb.classList.contains('jmp')) cabinJump(p);
         else if (cb.classList.contains('sit')) cabinSit(p);
         else if (cb.classList.contains('greet')) cabinGreet(p);
         else if (cb.classList.contains('deck')) cabinDeck(p);
         else if (cb.classList.contains('chg')) { const t = G.locals[p]; if (t) { actReactor(t); cabinBurstLocal(p); } }
         else if (cb.classList.contains('back')) exitCabin(p);
-      });
+        else if (cb.classList.contains('exit')) exitCabin(p, 'door');
+        else if (cb.classList.contains('prev')) cabinGoCar(p, -1);
+        else if (cb.classList.contains('next')) cabinGoCar(p, 1);
+      };
+      // works on touch (pointerdown / touchend) and desktop mouse (click) — whichever arrives first wins
+      cb.addEventListener('pointerdown', fire);
+      cb.addEventListener('touchend', fire, { passive: false });
+      cb.addEventListener('click', fire);
     });
   });
 }
@@ -438,7 +483,7 @@ function enterCabin(p) {
   paneMsg(t, '🚶 เดินในรถไฟ! รถไฟขับอัตโนมัติ 🤖', 1.8);
   SFX.coin();
 }
-function exitCabin(p) {
+function exitCabin(p, how) {
   const C = CAB[p]; if (!C || !C.on) return;
   C.on = false; const t = C.t;
   if (C.avatar && C.avatar.parent) C.avatar.parent.remove(C.avatar);
@@ -447,7 +492,25 @@ function exitCabin(p) {
   const pane = cabinPane(p); if (pane) pane.classList.remove('cab');
   cams[p].near = 0.5; cams[p].updateProjectionMatrix(); camState[p].ok = false;
   CAB[p] = null;
-  paneMsg(t, '🚂 กลับห้องคนขับแล้ว!', 1.2);
+  paneMsg(t, how === 'door' ? '🚪 ออกประตูตู้แล้ว! กลับมาขับรถไฟ 🚂' : '🚂 กลับห้องคนขับแล้ว!', 1.2);
+}
+// ⬅️ / ➡️ shortcut: hop to the previous / next carriage through the gangway
+function cabinGoCar(p, dir) {
+  const C = CAB[p]; if (!C || !C.on) return;
+  const t = C.t; const nc = C.car + dir;
+  if (nc < 0 || nc >= t.cars.length) { paneMsg(t, dir < 0 ? '🧑‍✈️ อยู่ห้องคนขับ (ตู้แรก) แล้ว' : '⚡ อยู่ตู้สุดท้าย (ตู้รีแอกเตอร์) แล้ว', 1.2); return; }
+  ensureInteriors(t);
+  const car = t.cars[nc]; const d = cabDims(t, car);
+  C.sit = null; C.car = nc; C.x = 0; C.stair = false;
+  if (C.deck === 2 && !d.dd) C.deck = 1;
+  // arrive just inside the doorway we came through
+  C.z = dir > 0 ? d.zf - 1.2 : d.zb + 1.2;
+  if (car.type === 'loco' && t.T.nose !== 'steam') C.z = Math.min(C.z, d.zf - 1.3);
+  if (car.type === 'reactor' && dir > 0) C.x = 1.1; // beside the control console
+  if (nc === t.cars.length - 1 && dir < 0) C.z = d.zb + 1.2;
+  C.y = C.deck === 2 && d.dd ? d.deck2 : d.floor;
+  car.mesh.add(C.avatar); C.camOk = false;
+  paneMsg(t, cabinWhere(t, C), 1.0); SFX.coin();
 }
 function cabinResetAll() {
   for (let p = 0; p < 2; p++) CAB[p] = null;
@@ -475,7 +538,13 @@ function cabinBlocked(t, ci, x, z, deck, C) {
   if (car.type === 'loco' && z > d.zf - 1.05) return true;
   if (car.type === 'reactor') {
     if (Math.hypot(x, z + 2.6) < 1.75) return true;
-    if (Math.abs(x) < 0.95 && z > 4.2) return true;
+    if (x < -0.35 && z > 4.0) return true; // control console now sits on the left wall, doorway stays open
+  }
+  // gangway doorways: only the narrow centre passage leads into the next car; the side parts of the end wall are solid
+  const gwHalf = 0.95;
+  if (Math.abs(x) > gwHalf) {
+    if (ci < t.cars.length - 1 && z < d.zb + 0.22) return true;
+    if (ci > 0 && car.type !== 'loco' && z > d.zf - 0.22) return true;
   }
   const st = stairsInfo(t, ci);
   if (st) {
@@ -507,6 +576,12 @@ function updateCabin(p, dt) {
     const nx = C.x + dx * spd * dt, nz = C.z + dz * spd * dt;
     if (!cabinBlocked(t, C.car, nx, C.z, C.deck, C)) C.x = nx;
     if (!cabinBlocked(t, C.car, C.x, nz, C.deck, C)) C.z = nz;
+    else if (Math.abs(C.x) > 0.3 && ((nz < C.z && C.z < d.zb + 2.2 && C.car < t.cars.length - 1) || (nz > C.z && C.z > d.zf - 2.2 && C.car > 0))) {
+      // walking into the end wall beside the gangway door: gently slide toward the doorway in the middle
+      const sx2 = C.x - Math.sign(C.x) * Math.min(Math.abs(C.x), spd * dt * 1.2);
+      if (!cabinBlocked(t, C.car, sx2, C.z, C.deck, C)) C.x = sx2;
+      if (!cabinBlocked(t, C.car, C.x, nz, C.deck, C)) C.z = nz;
+    }
   } else C.moving = false;
   // stairs height
   const st = stairsInfo(t, C.car);
@@ -538,6 +613,8 @@ function updateCabin(p, dt) {
     } else C.z = d.zf - 0.25;
   }
   car = t.cars[C.car]; d = cabDims(t, car);
+  const ed = car.mesh.userData.interior && car.mesh.userData.interior.userData.exitDoor;
+  if (ed && C.deck === 1 && !C.sit && Math.abs(C.x) > d.hw - 0.42 && Math.abs(C.z - ed.z) < 0.62) { exitCabin(p, 'door'); return; }
   if (car.type === 'loco') {
     if (C.z > d.zf - 1.0) C.z = d.zf - 1.0;
     if (C.z < d.zb + 0.3 && t.cars.length < 2) C.z = d.zb + 0.3;
@@ -617,6 +694,7 @@ function cabinWhere(t, C) {
   const n = t.cars.slice(0, C.car + 1).filter((c) => c.type === 'car').length;
   return '🚃 ตู้โดยสาร ' + n + (t.T.dd ? ' · ชั้น ' + C.deck : '');
 }
+function ed2(C) { const car = C.t.cars[C.car]; const ed = car.mesh.userData.interior && car.mesh.userData.interior.userData.exitDoor; return !!(ed && C.deck === 1 && Math.abs(C.x) > 0.5 && Math.abs(C.z - ed.z) < 1.6); }
 function updateCabinUi(p) {
   const C = CAB[p]; const pane = cabinPane(p); if (!C || !pane) return;
   const t = C.t;
@@ -625,6 +703,7 @@ function updateCabinUi(p) {
   const chg = pane.querySelector('.chg');
   if (chg) { const inR = t.cars[C.car].type === 'reactor'; chg.style.display = inR ? 'flex' : 'none'; chg.style.transform = inR && t.T.dd ? 'translateY(-52px)' : ''; }
   const w = pane.querySelector('.where'); if (w) { const txt = cabinWhere(t, C) + ' · 👥 ' + (t._riderCount || 0) + ' คน'; if (w.textContent !== txt) w.textContent = txt; }
+  const hi = pane.querySelector('.hint'); if (hi) hi.style.display = ed2(C) ? 'block' : 'none';
   const bd = pane.querySelector('.badge'); if (bd) { const txt = '🤖 ออโต้ขับรถไฟ · ' + Math.round(Math.abs(t.v) * 3.6) + ' กม./ชม.'; if (bd.textContent !== txt) bd.textContent = txt; }
 }
 // ---------------- CABIN CAMERA ----------------
@@ -645,12 +724,19 @@ function cabinCamera(p, dt) {
     let diff = (C.yaw + Math.PI) - cy; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
     cy += diff * Math.min(1, dt * 5); C.camYaw = cy;
     const bx = Math.sin(cy), bz = Math.cos(cy);
-    const dist = 3.6;
-    pos.set(px + bx * dist, py + 3.0, pz + bz * dist);
-    look.set(px - bx * 3.5, py + 1.4, pz - bz * 3.5);
+    const onDeck2 = d.dd && py > d.deck2 - 0.6;
+    const dist = onDeck2 ? 2.6 : 3.6;
+    pos.set(px + bx * dist, py + (onDeck2 ? 2.35 : 3.0), pz + bz * dist);
+    look.set(px - bx * 3.5, py + (onDeck2 ? 1.1 : 1.4), pz - bz * 3.5);
     const hw = d.hw - 0.18;
     pos.x = clamp(pos.x, -hw, hw);
     pos.z = clamp(pos.z, d.zb + 0.2, d.zf - 0.2);
+    if (onDeck2) {
+      // keep the camera behind the player but never inside the head: if a wall pushed it too close, lift it up and over the shoulder
+      const horiz = Math.hypot(pos.x - px, pos.z - pz);
+      if (horiz < 1.6) { pos.y = Math.min(d.ceil - 0.2, py + 2.75); }
+      pos.x = clamp(pos.x, -hw + 0.05, hw - 0.05);
+    }
     const top = d.dd ? (py > d.deck2 - 0.6 ? d.ceil : d.deck2 - 0.2) : d.ceil;
     pos.y = Math.min(pos.y, top - 0.15);
   }

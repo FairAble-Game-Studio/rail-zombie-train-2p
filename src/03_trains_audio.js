@@ -41,6 +41,36 @@ function buildLoco(T) {
     if (T.id === 'maglev') { const glow = box(3.4, 0.25, L, new THREE.MeshBasicMaterial({ color: 0x00e5ff })); glow.position.y = 0.5; g.add(glow); }
   }
   for (const x of [-0.9, 0.9]) { const hl = new THREE.Mesh(new THREE.CircleGeometry(0.38, 10), new THREE.MeshBasicMaterial({ color: 0xfff7c0 })); hl.position.set(x, 2.2, T.nose === 'steam' ? 7.2 : L / 2 + (T.nose === 'bullet' ? 2.2 : 0.75)); g.add(hl); }
+  // bold identity details + nameplate so every train is recognisable from far away
+  {
+    const steam = T.nose === 'steam';
+    const plate = labelSprite(T.em + ' ' + T.th, T.id === 'royal' ? 'rgba(150,20,20,.92)' : T.id === 'freight' ? 'rgba(20,20,20,.92)' : 'rgba(10,30,70,.9)', 9);
+    plate.position.set(0, steam ? 7.6 : 6.6, steam ? -5.6 : -1); g.add(plate);
+    if (T.id === 'shinkansen') {
+      const band = new THREE.Mesh(new THREE.ConeGeometry(1.78, 6.5, 12, 1, true), mat(0xe60012)); band.rotation.x = Math.PI / 2; band.scale.set(0.96, 1, 0.5); band.position.set(0, 2.0, L / 2 + 1.2); g.add(band);
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.7, 2.2, 12), mat(0xe60012)); tip.rotation.x = Math.PI / 2; tip.scale.set(0.95, 1, 0.75); tip.position.set(0, 2.5, L / 2 + 3.4); g.add(tip);
+    } else if (steam) {
+      for (const sx of [-1, 1]) { const bar = box(0.18, 1.6, 1.6, 0xb71c1c); bar.position.set(sx * 1.2, 1.0, 8.6); bar.rotation.x = 0.6; g.add(bar); }
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.72, 0.4, 10), mat(0xb71c1c)); rim.position.set(0, 6.9, 5.6); g.add(rim);
+    } else if (T.id === 'buster') {
+      for (const sx of [-1, 1]) for (let k = 0; k < 4; k++) { const pl = box(0.18, 2.6, 2.8, k % 2 ? 0x78909c : 0x455a64); pl.position.set(sx * 1.68, 2.7, -5 + k * 3.2); g.add(pl); }
+      const ram = box(4.6, 1.0, 1.4, 0xb0bec5); ram.position.set(0, 0.9, L / 2 + 1.0); g.add(ram);
+    } else if (T.id === 'maglev') {
+      for (const sx of [-1, 1]) { const n1 = box(0.08, 0.22, L - 2, new THREE.MeshBasicMaterial({ color: 0x00e5ff })); n1.position.set(sx * 1.64, 3.4, 0); g.add(n1); const n2 = box(0.08, 0.16, L - 2, new THREE.MeshBasicMaterial({ color: 0xe040fb })); n2.position.set(sx * 1.64, 1.2, 0); g.add(n2); }
+    } else if (T.id === 'thai') {
+      const wht = box(3.28, 0.45, L - 3, 0xffffff); wht.position.y = 2.75; g.add(wht);
+      const blu = box(3.28, 0.45, L - 3, 0x0d2c6b); blu.position.y = 3.2; g.add(blu);
+    } else if (T.id === 'freight') {
+      for (let k = 0; k < 6; k++) { const hz = box(3.3, 0.7, 0.9, k % 2 ? 0xffc107 : 0x111111); hz.position.set(0, 1.0, L / 2 - 0.2); hz.rotation.y = 0; if (k > 0) { hz.position.set(k < 3 ? -1.64 : 1.64, 1.3, -5 + (k % 3) * 4); } g.add(hz); }
+    } else if (T.id === 'royal') {
+      const gold = mat(0xffe082);
+      const trim = box(3.3, 0.22, L - 3, gold); trim.position.y = 4.3; g.add(trim);
+      const crown = labelSprite('👑 VIP', 'rgba(160,20,20,.92)', 4); crown.position.set(0, 5.4, 2); g.add(crown);
+    } else if (T.id === 'double') {
+      windows(g, 6, 4.6, 0xd6f6ff);
+      const wht = box(3.28, 0.35, L - 3, 0xffffff); wht.position.y = 3.95; g.add(wht);
+    }
+  }
   const light = new THREE.SpotLight(0xfff4cc, 0, 260, 0.42, 0.5, 1); light.position.set(0, 3, 8); light.target.position.set(0, 0, 80); g.add(light); g.add(light.target); g.userData.light = light;
   return g;
 }
@@ -52,6 +82,12 @@ function buildCar(T, idx) {
   const roof = box(3.0, 0.35, CAR_LEN - 0.2, T.roof); roof.position.y = h + 1.05; g.add(roof);
   if (T.id === 'freight') { const load = box(2.6, 1.6, CAR_LEN - 2, [0x8d6e63, 0x607d8b, 0xffb300][idx % 3]); load.position.y = h + 1.9; g.add(load); }
   else { windows(g, CAR_LEN - 1, 3.2, 0xaeeaff); if (T.dd) windows(g, CAR_LEN - 1, 5.4, 0xaeeaff); }
+  if (T.id === 'thai') { const w2 = box(3.18, 0.4, CAR_LEN, 0xffffff); w2.position.y = 2.55; g.add(w2); const b2 = box(3.18, 0.4, CAR_LEN, 0x0d2c6b); b2.position.y = 2.98; g.add(b2); }
+  if (T.id === 'freight') { for (const sx of [-1, 1]) for (let k = 0; k < 7; k++) { const hz = box(0.06, 0.9, 0.8, k % 2 ? 0x111111 : 0xffc107); hz.position.set(sx * 1.58, 1.45, -6 + k * 2); g.add(hz); } }
+  if (T.id === 'maglev') { for (const sx of [-1, 1]) { const n1 = box(0.06, 0.18, CAR_LEN, new THREE.MeshBasicMaterial({ color: 0x00e5ff })); n1.position.set(sx * 1.6, 2.7, 0); g.add(n1); } }
+  if (T.id === 'royal') { const tr = box(3.2, 0.18, CAR_LEN, 0xb71c1c); tr.position.y = h + 0.75; g.add(tr); }
+  if (T.id === 'double') { const w3 = box(3.18, 0.3, CAR_LEN, 0xffffff); w3.position.y = 4.35; g.add(w3); }
+  if (T.id === 'shinkansen') { const r2s = box(3.18, 0.25, CAR_LEN, 0xe60012); r2s.position.y = 2.45; g.add(r2s); }
   wheels(g, 2, -4.6, 4.6);
   const link = box(0.8, 0.4, 2.2, 0x333333); link.position.set(0, 1.1, CAR_LEN / 2 + 0.8); g.add(link);
   g.userData.roofY = h + 1.25;

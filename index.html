@@ -196,14 +196,14 @@ const TRACKS = [
   { id: 'bridge', em: '🌉', th: 'สะพานข้ามแม่น้ำและอุโมงค์', en: 'River Bridges & Tunnels' },
 ];
 const TRAINS = [
-  { id: 'shinkansen', em: '🚄', th: 'ชินคันเซ็น', en: 'Shinkansen Bullet Train', body: 0xf4f7fb, stripe: 0x1565c0, roof: 0xdfe6ee, nose: 'bullet', vmax: 62, acc: 15, hp: 100 },
-  { id: 'steam', em: '🚂', th: 'รถจักรไอน้ำ', en: 'Classic Steam Locomotive', body: 0x263238, stripe: 0xc62828, roof: 0x1b1b1b, nose: 'steam', vmax: 46, acc: 12, hp: 120 },
-  { id: 'buster', em: '🛡️', th: 'รถไฟหุ้มเกราะปราบซอมบี้', en: 'Armored Zombie-Buster Train', body: 0x4e5b31, stripe: 0xffb300, roof: 0x3a4426, nose: 'armor', vmax: 52, acc: 14, hp: 170 },
-  { id: 'maglev', em: '🚝', th: 'แม็กเลฟไซเบอร์', en: 'Cyber Maglev', body: 0x1a1f3a, stripe: 0x00e5ff, roof: 0x10142a, nose: 'bullet', vmax: 70, acc: 18, hp: 95 },
-  { id: 'thai', em: '🚃', th: 'ด่วนพิเศษไทย', en: 'Thai Express Diesel', body: 0xf2c230, stripe: 0xb71c1c, roof: 0xe0e0e0, nose: 'flat', vmax: 54, acc: 14, hp: 115 },
-  { id: 'freight', em: '🚛', th: 'รถไฟบรรทุกยักษ์', en: 'Heavy Freight Giant', body: 0xd84315, stripe: 0x212121, roof: 0x5d4037, nose: 'flat', vmax: 44, acc: 10, hp: 190 },
-  { id: 'royal', em: '👑', th: 'รถไฟทองคำ VIP', en: 'Royal Gold Express', body: 0xf6c945, stripe: 0x6a1b9a, roof: 0xfff3c4, nose: 'flat', vmax: 56, acc: 14, hp: 120 },
-  { id: 'double', em: '🚋', th: 'รถไฟสองชั้น', en: 'Double-Decker Commuter', body: 0x7e57c2, stripe: 0xffeb3b, roof: 0xede7f6, nose: 'flat', vmax: 52, acc: 13, hp: 125, dd: true },
+  { id: 'shinkansen', em: '🚄', th: 'ชินคันเซ็น', en: 'Shinkansen Bullet Train', body: 0xffffff, stripe: 0xe60012, roof: 0xf5f5f5, nose: 'bullet', vmax: 62, acc: 15, hp: 100 },
+  { id: 'steam', em: '🚂', th: 'รถจักรไอน้ำ', en: 'Classic Steam Locomotive', body: 0x2b1d16, stripe: 0xb71c1c, roof: 0x111111, nose: 'steam', vmax: 46, acc: 12, hp: 120 },
+  { id: 'buster', em: '🛡️', th: 'รถไฟหุ้มเกราะปราบซอมบี้', en: 'Armored Zombie-Buster Train', body: 0x546e7a, stripe: 0x263238, roof: 0x37474f, nose: 'armor', vmax: 52, acc: 14, hp: 170 },
+  { id: 'maglev', em: '🚝', th: 'แม็กเลฟไซเบอร์', en: 'Cyber Maglev', body: 0x7b1fa2, stripe: 0x00e5ff, roof: 0x4a148c, nose: 'bullet', vmax: 70, acc: 18, hp: 95 },
+  { id: 'thai', em: '🚃', th: 'ด่วนพิเศษไทย', en: 'Thai Express Diesel', body: 0xd32f2f, stripe: 0x0d2c6b, roof: 0xffffff, nose: 'flat', vmax: 54, acc: 14, hp: 115 },
+  { id: 'freight', em: '🚛', th: 'รถไฟบรรทุกยักษ์', en: 'Heavy Freight Giant', body: 0xffc107, stripe: 0x111111, roof: 0x212121, nose: 'flat', vmax: 44, acc: 10, hp: 190 },
+  { id: 'royal', em: '👑', th: 'รถไฟทองคำ VIP', en: 'Royal Gold Express', body: 0xffc400, stripe: 0xb71c1c, roof: 0xffe082, nose: 'flat', vmax: 56, acc: 14, hp: 120 },
+  { id: 'double', em: '🚋', th: 'รถไฟสองชั้น', en: 'Double-Decker Commuter', body: 0x1565ff, stripe: 0xffffff, roof: 0xffffff, nose: 'flat', vmax: 52, acc: 13, hp: 125, dd: true },
 ];
 const LENGTHS = [{ cars: 8, th: 'ยาว 8 ตู้' }, { cars: 10, th: 'ยาวมาก 10 ตู้' }, { cars: 12, th: 'ยาวสุด ๆ 12 ตู้' }];
 // 50 unique survivor abilities (real gameplay effects)
@@ -591,6 +591,36 @@ function buildLoco(T) {
     if (T.id === 'maglev') { const glow = box(3.4, 0.25, L, new THREE.MeshBasicMaterial({ color: 0x00e5ff })); glow.position.y = 0.5; g.add(glow); }
   }
   for (const x of [-0.9, 0.9]) { const hl = new THREE.Mesh(new THREE.CircleGeometry(0.38, 10), new THREE.MeshBasicMaterial({ color: 0xfff7c0 })); hl.position.set(x, 2.2, T.nose === 'steam' ? 7.2 : L / 2 + (T.nose === 'bullet' ? 2.2 : 0.75)); g.add(hl); }
+  // bold identity details + nameplate so every train is recognisable from far away
+  {
+    const steam = T.nose === 'steam';
+    const plate = labelSprite(T.em + ' ' + T.th, T.id === 'royal' ? 'rgba(150,20,20,.92)' : T.id === 'freight' ? 'rgba(20,20,20,.92)' : 'rgba(10,30,70,.9)', 9);
+    plate.position.set(0, steam ? 7.6 : 6.6, steam ? -5.6 : -1); g.add(plate);
+    if (T.id === 'shinkansen') {
+      const band = new THREE.Mesh(new THREE.ConeGeometry(1.78, 6.5, 12, 1, true), mat(0xe60012)); band.rotation.x = Math.PI / 2; band.scale.set(0.96, 1, 0.5); band.position.set(0, 2.0, L / 2 + 1.2); g.add(band);
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.7, 2.2, 12), mat(0xe60012)); tip.rotation.x = Math.PI / 2; tip.scale.set(0.95, 1, 0.75); tip.position.set(0, 2.5, L / 2 + 3.4); g.add(tip);
+    } else if (steam) {
+      for (const sx of [-1, 1]) { const bar = box(0.18, 1.6, 1.6, 0xb71c1c); bar.position.set(sx * 1.2, 1.0, 8.6); bar.rotation.x = 0.6; g.add(bar); }
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.72, 0.4, 10), mat(0xb71c1c)); rim.position.set(0, 6.9, 5.6); g.add(rim);
+    } else if (T.id === 'buster') {
+      for (const sx of [-1, 1]) for (let k = 0; k < 4; k++) { const pl = box(0.18, 2.6, 2.8, k % 2 ? 0x78909c : 0x455a64); pl.position.set(sx * 1.68, 2.7, -5 + k * 3.2); g.add(pl); }
+      const ram = box(4.6, 1.0, 1.4, 0xb0bec5); ram.position.set(0, 0.9, L / 2 + 1.0); g.add(ram);
+    } else if (T.id === 'maglev') {
+      for (const sx of [-1, 1]) { const n1 = box(0.08, 0.22, L - 2, new THREE.MeshBasicMaterial({ color: 0x00e5ff })); n1.position.set(sx * 1.64, 3.4, 0); g.add(n1); const n2 = box(0.08, 0.16, L - 2, new THREE.MeshBasicMaterial({ color: 0xe040fb })); n2.position.set(sx * 1.64, 1.2, 0); g.add(n2); }
+    } else if (T.id === 'thai') {
+      const wht = box(3.28, 0.45, L - 3, 0xffffff); wht.position.y = 2.75; g.add(wht);
+      const blu = box(3.28, 0.45, L - 3, 0x0d2c6b); blu.position.y = 3.2; g.add(blu);
+    } else if (T.id === 'freight') {
+      for (let k = 0; k < 6; k++) { const hz = box(3.3, 0.7, 0.9, k % 2 ? 0xffc107 : 0x111111); hz.position.set(0, 1.0, L / 2 - 0.2); hz.rotation.y = 0; if (k > 0) { hz.position.set(k < 3 ? -1.64 : 1.64, 1.3, -5 + (k % 3) * 4); } g.add(hz); }
+    } else if (T.id === 'royal') {
+      const gold = mat(0xffe082);
+      const trim = box(3.3, 0.22, L - 3, gold); trim.position.y = 4.3; g.add(trim);
+      const crown = labelSprite('👑 VIP', 'rgba(160,20,20,.92)', 4); crown.position.set(0, 5.4, 2); g.add(crown);
+    } else if (T.id === 'double') {
+      windows(g, 6, 4.6, 0xd6f6ff);
+      const wht = box(3.28, 0.35, L - 3, 0xffffff); wht.position.y = 3.95; g.add(wht);
+    }
+  }
   const light = new THREE.SpotLight(0xfff4cc, 0, 260, 0.42, 0.5, 1); light.position.set(0, 3, 8); light.target.position.set(0, 0, 80); g.add(light); g.add(light.target); g.userData.light = light;
   return g;
 }
@@ -602,6 +632,12 @@ function buildCar(T, idx) {
   const roof = box(3.0, 0.35, CAR_LEN - 0.2, T.roof); roof.position.y = h + 1.05; g.add(roof);
   if (T.id === 'freight') { const load = box(2.6, 1.6, CAR_LEN - 2, [0x8d6e63, 0x607d8b, 0xffb300][idx % 3]); load.position.y = h + 1.9; g.add(load); }
   else { windows(g, CAR_LEN - 1, 3.2, 0xaeeaff); if (T.dd) windows(g, CAR_LEN - 1, 5.4, 0xaeeaff); }
+  if (T.id === 'thai') { const w2 = box(3.18, 0.4, CAR_LEN, 0xffffff); w2.position.y = 2.55; g.add(w2); const b2 = box(3.18, 0.4, CAR_LEN, 0x0d2c6b); b2.position.y = 2.98; g.add(b2); }
+  if (T.id === 'freight') { for (const sx of [-1, 1]) for (let k = 0; k < 7; k++) { const hz = box(0.06, 0.9, 0.8, k % 2 ? 0x111111 : 0xffc107); hz.position.set(sx * 1.58, 1.45, -6 + k * 2); g.add(hz); } }
+  if (T.id === 'maglev') { for (const sx of [-1, 1]) { const n1 = box(0.06, 0.18, CAR_LEN, new THREE.MeshBasicMaterial({ color: 0x00e5ff })); n1.position.set(sx * 1.6, 2.7, 0); g.add(n1); } }
+  if (T.id === 'royal') { const tr = box(3.2, 0.18, CAR_LEN, 0xb71c1c); tr.position.y = h + 0.75; g.add(tr); }
+  if (T.id === 'double') { const w3 = box(3.18, 0.3, CAR_LEN, 0xffffff); w3.position.y = 4.35; g.add(w3); }
+  if (T.id === 'shinkansen') { const r2s = box(3.18, 0.25, CAR_LEN, 0xe60012); r2s.position.y = 2.45; g.add(r2s); }
   wheels(g, 2, -4.6, 4.6);
   const link = box(0.8, 0.4, 2.2, 0x333333); link.position.set(0, 1.1, CAR_LEN / 2 + 0.8); g.add(link);
   g.userData.roofY = h + 1.25;
@@ -1510,10 +1546,37 @@ function buildInterior(t, ci) {
     const bl = Math.max(0.6, nxt.off - cabDims(t, nxt).zf - (car.off - d.zb));
     const bel = new THREE.Group(); g.add(bel);
     const z0 = d.zb - bl / 2;
-    const bf = new THREE.Mesh(new THREE.PlaneGeometry(1.3, bl), cabInteriorMat(0x4e443c)); bf.rotation.x = -Math.PI / 2; bf.position.set(0, d.floor - 0.02, z0); bel.add(bf);
-    for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(bl, 2.7), cabInteriorMat(0x3e3a36)); w.rotation.y = Math.PI / 2; w.position.set(sx * 0.66, d.floor + 1.35, z0); bel.add(w); }
-    const bc = new THREE.Mesh(new THREE.PlaneGeometry(1.32, bl), cabInteriorMat(0x55504a)); bc.rotation.x = Math.PI / 2; bc.position.set(0, d.floor + 2.7, z0); bel.add(bc);
+    const GW = 1.2; // gangway half width
+    const mkGang = (fy, tag) => {
+      const bf = new THREE.Mesh(new THREE.PlaneGeometry(GW * 2, bl + 0.3), cabInteriorMat(0x8d8a80)); bf.rotation.x = -Math.PI / 2; bf.position.set(0, fy - 0.01, z0); bel.add(bf);
+      const run = new THREE.Mesh(new THREE.PlaneGeometry(0.7, bl + 0.3), new THREE.MeshBasicMaterial({ color: 0xffc107, side: THREE.DoubleSide })); run.rotation.x = -Math.PI / 2; run.position.set(0, fy + 0.005, z0); bel.add(run);
+      for (const sx of [-1, 1]) {
+        const w = new THREE.Mesh(new THREE.PlaneGeometry(bl + 0.3, 2.7), cabInteriorMat(0x6d6258)); w.rotation.y = Math.PI / 2; w.position.set(sx * GW, fy + 1.35, z0); bel.add(w);
+        const hr = box(0.06, 0.06, bl + 0.3, 0xffd54a); hr.position.set(sx * (GW - 0.05), fy + 1.05, z0); bel.add(hr);
+        // accordion ribs on the bellows sides
+        for (let k = 0; k < 5; k++) { const rb = box(0.05, 2.6, 0.07, 0x3a332e); rb.position.set(sx * (GW - 0.03), fy + 1.3, d.zb - (k + 0.5) * bl / 5); bel.add(rb); }
+      }
+      const bc = new THREE.Mesh(new THREE.PlaneGeometry(GW * 2, bl + 0.3), cabInteriorMat(0x9e958a)); bc.rotation.x = Math.PI / 2; bc.position.set(0, fy + 2.7, z0); bel.add(bc);
+      const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.5, bl * 0.7), new THREE.MeshBasicMaterial({ color: 0xfffde7, side: THREE.DoubleSide })); gl.rotation.x = Math.PI / 2; gl.position.set(0, fy + 2.68, z0); bel.add(gl);
+    };
+    mkGang(d.floor);
+    if (d.dd && cabDims(t, nxt).dd) mkGang(d.deck2);
     for (let k = 0; k < 4; k++) { const rib = box(1.42, 0.06, 0.08, 0x222222); rib.position.set(0, d.floor + 2.68, d.zb - (k + 0.5) * bl / 4); bel.add(rib); }
+  }
+  if (d.kind === 'pax') {
+    const dz = 2.25; // between two seat rows on the left wall, so the aisle can reach it
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 2.35), new THREE.MeshBasicMaterial({ color: 0x2e7d32, side: THREE.DoubleSide }));
+    door.rotation.y = Math.PI / 2; door.position.set(-d.hw + 0.05, d.floor + 1.18, dz); g.add(door);
+    for (const sz of [-1, 1]) { const fr = box(0.08, 2.45, 0.1, 0xffeb3b); fr.position.set(-d.hw + 0.07, d.floor + 1.2, dz + sz * 0.66); g.add(fr); }
+    const ft = box(0.08, 0.1, 1.42, 0xffeb3b); ft.position.set(-d.hw + 0.07, d.floor + 2.4, dz); g.add(ft);
+    const dl = labelSprite('🚪 ทางออก', 'rgba(20,110,40,.92)', 1.5); dl.position.set(-d.hw + 0.12, d.floor + 2.75, dz); dl.rotation.y = Math.PI / 2; g.add(dl);
+    const mat2 = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.3), new THREE.MeshBasicMaterial({ color: 0x66bb6a, side: THREE.DoubleSide })); mat2.rotation.x = -Math.PI / 2; mat2.position.set(-d.hw + 0.5, d.floor + 0.015, dz); g.add(mat2);
+    const doorR = door.clone(); doorR.rotation.y = -Math.PI / 2; doorR.position.x = d.hw - 0.05; g.add(doorR);
+    for (const sz of [-1, 1]) { const fr = box(0.08, 2.45, 0.1, 0xffeb3b); fr.position.set(d.hw - 0.07, d.floor + 1.2, dz + sz * 0.66); g.add(fr); }
+    const ftR = ft.clone(); ftR.position.x = d.hw - 0.07; g.add(ftR);
+    const dlR = labelSprite('🚪 ทางออก', 'rgba(20,110,40,.92)', 1.5); dlR.position.set(d.hw - 0.12, d.floor + 2.75, dz); dlR.rotation.y = -Math.PI / 2; g.add(dlR);
+    const matR = mat2.clone(); matR.position.x = d.hw - 0.5; g.add(matR);
+    g.userData.exitDoor = { x: -d.hw, z: dz };
   }
   if (d.kind === 'cab') buildCabFront(t, g, d);
   if (d.kind === 'pax') buildPaxSeats(t, ci, g, d);
@@ -1621,9 +1684,9 @@ function buildReactorInterior(t, g, d) {
   const base = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.6, 0.6, 14), mat(0x455a64)); base.position.set(0, fy + 0.3, -2.6); g.add(base);
   const light = new THREE.PointLight(0x40e0ff, 30, 14, 1.4); light.position.set(0, fy + 2.4, -2.6); g.add(light);
   // control console near the front door
-  const con = box(1.8, 1.0, 0.7, 0x263238); con.position.set(0, fy + 0.5, 4.6); g.add(con);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.6), new THREE.MeshBasicMaterial({ color: 0x00e5ff })); scr.position.set(0, fy + 1.25, 4.3); scr.rotation.x = -0.5; g.add(scr);
-  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 5), new THREE.MeshBasicMaterial({ color: [0x76ff03, 0xffea00, 0xff1744, 0x00b0ff][i] })); b.position.set(-0.6 + i * 0.4, fy + 1.03, 4.75); g.add(b); }
+  const con = box(0.7, 1.0, 1.8, 0x263238); con.position.set(-1.08, fy + 0.5, 5.0); g.add(con);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.6), new THREE.MeshBasicMaterial({ color: 0x00e5ff })); scr.position.set(-1.0, fy + 1.25, 5.0); scr.rotation.z = 0.5; scr.rotation.y = Math.PI / 2; g.add(scr);
+  for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 5), new THREE.MeshBasicMaterial({ color: [0x76ff03, 0xffea00, 0xff1744, 0x00b0ff][i] })); b.position.set(-1.2, fy + 1.03, 4.4 + i * 0.4); g.add(b); }
   const lb = labelSprite('⚡ ตู้รีแอกเตอร์ไฟฟ้า', 'rgba(0,110,160,.88)', 3.4); lb.position.set(0, fy + 3.4, -2.6); g.add(lb);
   g.userData.reactor = { core, rings, light };
 }
@@ -1680,14 +1743,18 @@ const CABIN_CSS = [
 '.pane.cab .cabui{display:block}',
 '.cabui .joy{position:absolute;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.16);border:3px solid #ffffff88;pointer-events:auto;touch-action:none}',
 '.cabui .knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,200,60,.9);border:3px solid #fff}',
-'.cabui .cb{position:absolute;pointer-events:auto;border-radius:14px;background:rgba(20,40,70,.84);border:2.5px solid #ffffff77;font-weight:900;font-size:13px;color:#fff;padding:2px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;touch-action:none}',
+'.cabui .cb{position:absolute;pointer-events:auto;z-index:6;border-radius:14px;background:rgba(20,40,70,.84);border:2.5px solid #ffffff77;font-weight:900;font-size:13px;color:#fff;padding:2px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;touch-action:none}',
 '.cabui .cb.on{filter:brightness(1.4);border-color:#ffd54a}',
 '.cabui .jmp{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));width:70px;height:62px;background:rgba(31,138,76,.9)}',
 '.cabui .sit{right:88px;bottom:calc(12px + env(safe-area-inset-bottom));width:84px;height:62px;background:rgba(106,63,181,.9)}',
 '.cabui .greet{right:10px;bottom:calc(82px + env(safe-area-inset-bottom));width:162px;height:50px;background:rgba(224,80,120,.9)}',
 '.cabui .deck{right:10px;bottom:calc(140px + env(safe-area-inset-bottom));width:162px;height:48px;background:rgba(255,179,0,.92);color:#3a2500;display:none}',
 '.cabui .chg{right:10px;bottom:calc(140px + env(safe-area-inset-bottom));width:162px;height:48px;background:rgba(0,151,167,.92);display:none}',
-'.cabui .back{left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top));width:auto;padding:0 12px;height:40px;background:rgba(198,40,40,.92);font-size:14px}',
+'.cabui .back{left:calc(6px + env(safe-area-inset-left));top:calc(78px + env(safe-area-inset-top));width:auto;padding:0 12px;height:42px;background:rgba(198,40,40,.95);font-size:14px;border-color:#fff}',
+'.cabui .exit{left:calc(6px + env(safe-area-inset-left));top:calc(126px + env(safe-area-inset-top));width:auto;padding:0 12px;height:42px;background:rgba(46,125,50,.95);font-size:14px;border-color:#fff}',
+'.cabui .prev{left:50%;margin-left:-128px;bottom:calc(12px + env(safe-area-inset-bottom));width:78px;height:46px;background:rgba(25,118,210,.92);font-size:13px}',
+'.cabui .next{left:50%;margin-left:50px;bottom:calc(12px + env(safe-area-inset-bottom));width:78px;height:46px;background:rgba(25,118,210,.92);font-size:13px}',
+'.cabui .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(62px + env(safe-area-inset-bottom));font-weight:900;font-size:11.5px;color:#fff;text-shadow:0 1px 4px #000;white-space:nowrap;background:rgba(6,14,30,.55);border-radius:8px;padding:1px 8px;display:none}',
 '.cabui .badge{position:absolute;left:50%;transform:translateX(-50%);top:calc(52px + env(safe-area-inset-top));background:rgba(6,14,30,.72);border:2px solid #ffd54a;border-radius:12px;padding:3px 10px;font-weight:900;font-size:12.5px;white-space:nowrap}',
 '.cabui .where{position:absolute;left:50%;transform:translateX(-50%);top:calc(82px + env(safe-area-inset-top));font-weight:900;font-size:12px;text-shadow:0 1px 4px #000;white-space:nowrap;background:rgba(6,14,30,.5);border-radius:8px;padding:1px 8px}',
 'body.split .cabui .joy{width:92px;height:92px;left:8px;bottom:calc(8px + env(safe-area-inset-bottom))}',
@@ -1696,7 +1763,9 @@ const CABIN_CSS = [
 'body.split .cabui .jmp{width:56px;height:48px}body.split .cabui .sit{right:70px;width:66px;height:48px}',
 'body.split .cabui .greet{width:124px;height:40px;bottom:calc(64px + env(safe-area-inset-bottom))}',
 'body.split .cabui .deck,body.split .cabui .chg{width:124px;height:38px;bottom:calc(108px + env(safe-area-inset-bottom))}',
-'body.split .cabui .back{height:32px;font-size:12px}',
+'body.split .cabui .back,body.split .cabui .exit{height:32px;font-size:11.5px;padding:0 8px}',
+'body.split .cabui .back{top:calc(64px + env(safe-area-inset-top))}body.split .cabui .exit{top:calc(100px + env(safe-area-inset-top))}',
+'body.split .cabui .prev,body.split .cabui .next{width:62px;height:36px;font-size:11px}body.split .cabui .prev{margin-left:-104px}body.split .cabui .next{margin-left:42px}',
 'body.split .cabui .badge{top:calc(42px + env(safe-area-inset-top));font-size:11px}',
 'body.split .cabui .where{top:calc(68px + env(safe-area-inset-top));font-size:10.5px}'
 ].join('\n');
@@ -1714,6 +1783,8 @@ function cabinHudSetup() {
       '<button class="cb jmp">⤒<br>กระโดด</button><button class="cb sit">💺 นั่งดูวิว</button>' +
       '<button class="cb greet">👋 ทักทายคนบนรถ</button><button class="cb deck">🪜 ขึ้นชั้น 2</button>' +
       '<button class="cb chg">⚡ ชาร์จรีแอกเตอร์</button><button class="cb back">🚂 กลับห้องคนขับ</button>' +
+      '<button class="cb exit">🚪 ออกประตูตู้</button><button class="cb prev">⬅️ ตู้ก่อน</button><button class="cb next">➡️ ตู้ถัดไป</button>' +
+      '<div class="hint">🚪 เดินออกทางประตูสีเขียวข้างตู้ เพื่อออกจากรถไฟ</div>' +
       '<div class="badge">🤖 ออโต้ขับรถไฟ</div><div class="where"></div>';
     pane.appendChild(ui);
     const joy = ui.querySelector('.joy'), knob = ui.querySelector('.knob'); let jid = null;
@@ -1723,15 +1794,25 @@ function cabinHudSetup() {
     const jup = (e) => { if (e.pointerId !== jid) return; jid = null; knob.style.transform = ''; const C = CAB[p]; if (C) { C.jx = 0; C.jy = 0; } };
     joy.addEventListener('pointerup', jup); joy.addEventListener('pointercancel', jup); joy.addEventListener('lostpointercapture', jup);
     ui.querySelectorAll('.cb').forEach((cb) => {
-      cb.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); audioInit(); cb.classList.add('on'); setTimeout(() => cb.classList.remove('on'), 150);
+      let lastFire = -1e9;
+      const fire = (e) => {
+        if (e.cancelable) e.preventDefault();
+        const now = performance.now(); if (now - lastFire < 350) return; lastFire = now; // pointerdown + click fire once
+        audioInit(); cb.classList.add('on'); setTimeout(() => cb.classList.remove('on'), 150);
         if (cb.classList.contains('jmp')) cabinJump(p);
         else if (cb.classList.contains('sit')) cabinSit(p);
         else if (cb.classList.contains('greet')) cabinGreet(p);
         else if (cb.classList.contains('deck')) cabinDeck(p);
         else if (cb.classList.contains('chg')) { const t = G.locals[p]; if (t) { actReactor(t); cabinBurstLocal(p); } }
         else if (cb.classList.contains('back')) exitCabin(p);
-      });
+        else if (cb.classList.contains('exit')) exitCabin(p, 'door');
+        else if (cb.classList.contains('prev')) cabinGoCar(p, -1);
+        else if (cb.classList.contains('next')) cabinGoCar(p, 1);
+      };
+      // works on touch (pointerdown / touchend) and desktop mouse (click) — whichever arrives first wins
+      cb.addEventListener('pointerdown', fire);
+      cb.addEventListener('touchend', fire, { passive: false });
+      cb.addEventListener('click', fire);
     });
   });
 }
@@ -1751,7 +1832,7 @@ function enterCabin(p) {
   paneMsg(t, '🚶 เดินในรถไฟ! รถไฟขับอัตโนมัติ 🤖', 1.8);
   SFX.coin();
 }
-function exitCabin(p) {
+function exitCabin(p, how) {
   const C = CAB[p]; if (!C || !C.on) return;
   C.on = false; const t = C.t;
   if (C.avatar && C.avatar.parent) C.avatar.parent.remove(C.avatar);
@@ -1760,7 +1841,25 @@ function exitCabin(p) {
   const pane = cabinPane(p); if (pane) pane.classList.remove('cab');
   cams[p].near = 0.5; cams[p].updateProjectionMatrix(); camState[p].ok = false;
   CAB[p] = null;
-  paneMsg(t, '🚂 กลับห้องคนขับแล้ว!', 1.2);
+  paneMsg(t, how === 'door' ? '🚪 ออกประตูตู้แล้ว! กลับมาขับรถไฟ 🚂' : '🚂 กลับห้องคนขับแล้ว!', 1.2);
+}
+// ⬅️ / ➡️ shortcut: hop to the previous / next carriage through the gangway
+function cabinGoCar(p, dir) {
+  const C = CAB[p]; if (!C || !C.on) return;
+  const t = C.t; const nc = C.car + dir;
+  if (nc < 0 || nc >= t.cars.length) { paneMsg(t, dir < 0 ? '🧑‍✈️ อยู่ห้องคนขับ (ตู้แรก) แล้ว' : '⚡ อยู่ตู้สุดท้าย (ตู้รีแอกเตอร์) แล้ว', 1.2); return; }
+  ensureInteriors(t);
+  const car = t.cars[nc]; const d = cabDims(t, car);
+  C.sit = null; C.car = nc; C.x = 0; C.stair = false;
+  if (C.deck === 2 && !d.dd) C.deck = 1;
+  // arrive just inside the doorway we came through
+  C.z = dir > 0 ? d.zf - 1.2 : d.zb + 1.2;
+  if (car.type === 'loco' && t.T.nose !== 'steam') C.z = Math.min(C.z, d.zf - 1.3);
+  if (car.type === 'reactor' && dir > 0) C.x = 1.1; // beside the control console
+  if (nc === t.cars.length - 1 && dir < 0) C.z = d.zb + 1.2;
+  C.y = C.deck === 2 && d.dd ? d.deck2 : d.floor;
+  car.mesh.add(C.avatar); C.camOk = false;
+  paneMsg(t, cabinWhere(t, C), 1.0); SFX.coin();
 }
 function cabinResetAll() {
   for (let p = 0; p < 2; p++) CAB[p] = null;
@@ -1788,7 +1887,13 @@ function cabinBlocked(t, ci, x, z, deck, C) {
   if (car.type === 'loco' && z > d.zf - 1.05) return true;
   if (car.type === 'reactor') {
     if (Math.hypot(x, z + 2.6) < 1.75) return true;
-    if (Math.abs(x) < 0.95 && z > 4.2) return true;
+    if (x < -0.35 && z > 4.0) return true; // control console now sits on the left wall, doorway stays open
+  }
+  // gangway doorways: only the narrow centre passage leads into the next car; the side parts of the end wall are solid
+  const gwHalf = 0.95;
+  if (Math.abs(x) > gwHalf) {
+    if (ci < t.cars.length - 1 && z < d.zb + 0.22) return true;
+    if (ci > 0 && car.type !== 'loco' && z > d.zf - 0.22) return true;
   }
   const st = stairsInfo(t, ci);
   if (st) {
@@ -1820,6 +1925,12 @@ function updateCabin(p, dt) {
     const nx = C.x + dx * spd * dt, nz = C.z + dz * spd * dt;
     if (!cabinBlocked(t, C.car, nx, C.z, C.deck, C)) C.x = nx;
     if (!cabinBlocked(t, C.car, C.x, nz, C.deck, C)) C.z = nz;
+    else if (Math.abs(C.x) > 0.3 && ((nz < C.z && C.z < d.zb + 2.2 && C.car < t.cars.length - 1) || (nz > C.z && C.z > d.zf - 2.2 && C.car > 0))) {
+      // walking into the end wall beside the gangway door: gently slide toward the doorway in the middle
+      const sx2 = C.x - Math.sign(C.x) * Math.min(Math.abs(C.x), spd * dt * 1.2);
+      if (!cabinBlocked(t, C.car, sx2, C.z, C.deck, C)) C.x = sx2;
+      if (!cabinBlocked(t, C.car, C.x, nz, C.deck, C)) C.z = nz;
+    }
   } else C.moving = false;
   // stairs height
   const st = stairsInfo(t, C.car);
@@ -1851,6 +1962,8 @@ function updateCabin(p, dt) {
     } else C.z = d.zf - 0.25;
   }
   car = t.cars[C.car]; d = cabDims(t, car);
+  const ed = car.mesh.userData.interior && car.mesh.userData.interior.userData.exitDoor;
+  if (ed && C.deck === 1 && !C.sit && Math.abs(C.x) > d.hw - 0.42 && Math.abs(C.z - ed.z) < 0.62) { exitCabin(p, 'door'); return; }
   if (car.type === 'loco') {
     if (C.z > d.zf - 1.0) C.z = d.zf - 1.0;
     if (C.z < d.zb + 0.3 && t.cars.length < 2) C.z = d.zb + 0.3;
@@ -1930,6 +2043,7 @@ function cabinWhere(t, C) {
   const n = t.cars.slice(0, C.car + 1).filter((c) => c.type === 'car').length;
   return '🚃 ตู้โดยสาร ' + n + (t.T.dd ? ' · ชั้น ' + C.deck : '');
 }
+function ed2(C) { const car = C.t.cars[C.car]; const ed = car.mesh.userData.interior && car.mesh.userData.interior.userData.exitDoor; return !!(ed && C.deck === 1 && Math.abs(C.x) > 0.5 && Math.abs(C.z - ed.z) < 1.6); }
 function updateCabinUi(p) {
   const C = CAB[p]; const pane = cabinPane(p); if (!C || !pane) return;
   const t = C.t;
@@ -1938,6 +2052,7 @@ function updateCabinUi(p) {
   const chg = pane.querySelector('.chg');
   if (chg) { const inR = t.cars[C.car].type === 'reactor'; chg.style.display = inR ? 'flex' : 'none'; chg.style.transform = inR && t.T.dd ? 'translateY(-52px)' : ''; }
   const w = pane.querySelector('.where'); if (w) { const txt = cabinWhere(t, C) + ' · 👥 ' + (t._riderCount || 0) + ' คน'; if (w.textContent !== txt) w.textContent = txt; }
+  const hi = pane.querySelector('.hint'); if (hi) hi.style.display = ed2(C) ? 'block' : 'none';
   const bd = pane.querySelector('.badge'); if (bd) { const txt = '🤖 ออโต้ขับรถไฟ · ' + Math.round(Math.abs(t.v) * 3.6) + ' กม./ชม.'; if (bd.textContent !== txt) bd.textContent = txt; }
 }
 // ---------------- CABIN CAMERA ----------------
@@ -1958,12 +2073,19 @@ function cabinCamera(p, dt) {
     let diff = (C.yaw + Math.PI) - cy; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
     cy += diff * Math.min(1, dt * 5); C.camYaw = cy;
     const bx = Math.sin(cy), bz = Math.cos(cy);
-    const dist = 3.6;
-    pos.set(px + bx * dist, py + 3.0, pz + bz * dist);
-    look.set(px - bx * 3.5, py + 1.4, pz - bz * 3.5);
+    const onDeck2 = d.dd && py > d.deck2 - 0.6;
+    const dist = onDeck2 ? 2.6 : 3.6;
+    pos.set(px + bx * dist, py + (onDeck2 ? 2.35 : 3.0), pz + bz * dist);
+    look.set(px - bx * 3.5, py + (onDeck2 ? 1.1 : 1.4), pz - bz * 3.5);
     const hw = d.hw - 0.18;
     pos.x = clamp(pos.x, -hw, hw);
     pos.z = clamp(pos.z, d.zb + 0.2, d.zf - 0.2);
+    if (onDeck2) {
+      // keep the camera behind the player but never inside the head: if a wall pushed it too close, lift it up and over the shoulder
+      const horiz = Math.hypot(pos.x - px, pos.z - pz);
+      if (horiz < 1.6) { pos.y = Math.min(d.ceil - 0.2, py + 2.75); }
+      pos.x = clamp(pos.x, -hw + 0.05, hw - 0.05);
+    }
     const top = d.dd ? (py > d.deck2 - 0.6 ? d.ceil : d.deck2 - 0.2) : d.ceil;
     pos.y = Math.min(pos.y, top - 0.15);
   }

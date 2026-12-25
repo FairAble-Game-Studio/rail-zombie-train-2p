@@ -29,14 +29,14 @@ const TRACKS = [
   { id: 'bridge', em: '🌉', th: 'สะพานข้ามแม่น้ำและอุโมงค์', en: 'River Bridges & Tunnels' },
 ];
 const TRAINS = [
-  { id: 'shinkansen', em: '🚄', th: 'ชินคันเซ็น', en: 'Shinkansen Bullet Train', body: 0xf4f7fb, stripe: 0x1565c0, roof: 0xdfe6ee, nose: 'bullet', vmax: 62, acc: 15, hp: 100 },
-  { id: 'steam', em: '🚂', th: 'รถจักรไอน้ำ', en: 'Classic Steam Locomotive', body: 0x263238, stripe: 0xc62828, roof: 0x1b1b1b, nose: 'steam', vmax: 46, acc: 12, hp: 120 },
-  { id: 'buster', em: '🛡️', th: 'รถไฟหุ้มเกราะปราบซอมบี้', en: 'Armored Zombie-Buster Train', body: 0x4e5b31, stripe: 0xffb300, roof: 0x3a4426, nose: 'armor', vmax: 52, acc: 14, hp: 170 },
-  { id: 'maglev', em: '🚝', th: 'แม็กเลฟไซเบอร์', en: 'Cyber Maglev', body: 0x1a1f3a, stripe: 0x00e5ff, roof: 0x10142a, nose: 'bullet', vmax: 70, acc: 18, hp: 95 },
-  { id: 'thai', em: '🚃', th: 'ด่วนพิเศษไทย', en: 'Thai Express Diesel', body: 0xf2c230, stripe: 0xb71c1c, roof: 0xe0e0e0, nose: 'flat', vmax: 54, acc: 14, hp: 115 },
-  { id: 'freight', em: '🚛', th: 'รถไฟบรรทุกยักษ์', en: 'Heavy Freight Giant', body: 0xd84315, stripe: 0x212121, roof: 0x5d4037, nose: 'flat', vmax: 44, acc: 10, hp: 190 },
-  { id: 'royal', em: '👑', th: 'รถไฟทองคำ VIP', en: 'Royal Gold Express', body: 0xf6c945, stripe: 0x6a1b9a, roof: 0xfff3c4, nose: 'flat', vmax: 56, acc: 14, hp: 120 },
-  { id: 'double', em: '🚋', th: 'รถไฟสองชั้น', en: 'Double-Decker Commuter', body: 0x7e57c2, stripe: 0xffeb3b, roof: 0xede7f6, nose: 'flat', vmax: 52, acc: 13, hp: 125, dd: true },
+  { id: 'shinkansen', em: '🚄', th: 'ชินคันเซ็น', en: 'Shinkansen Bullet Train', body: 0xffffff, stripe: 0xe60012, roof: 0xf5f5f5, nose: 'bullet', vmax: 62, acc: 15, hp: 100 },
+  { id: 'steam', em: '🚂', th: 'รถจักรไอน้ำ', en: 'Classic Steam Locomotive', body: 0x2b1d16, stripe: 0xb71c1c, roof: 0x111111, nose: 'steam', vmax: 46, acc: 12, hp: 120 },
+  { id: 'buster', em: '🛡️', th: 'รถไฟหุ้มเกราะปราบซอมบี้', en: 'Armored Zombie-Buster Train', body: 0x546e7a, stripe: 0x263238, roof: 0x37474f, nose: 'armor', vmax: 52, acc: 14, hp: 170 },
+  { id: 'maglev', em: '🚝', th: 'แม็กเลฟไซเบอร์', en: 'Cyber Maglev', body: 0x7b1fa2, stripe: 0x00e5ff, roof: 0x4a148c, nose: 'bullet', vmax: 70, acc: 18, hp: 95 },
+  { id: 'thai', em: '🚃', th: 'ด่วนพิเศษไทย', en: 'Thai Express Diesel', body: 0xd32f2f, stripe: 0x0d2c6b, roof: 0xffffff, nose: 'flat', vmax: 54, acc: 14, hp: 115 },
+  { id: 'freight', em: '🚛', th: 'รถไฟบรรทุกยักษ์', en: 'Heavy Freight Giant', body: 0xffc107, stripe: 0x111111, roof: 0x212121, nose: 'flat', vmax: 44, acc: 10, hp: 190 },
+  { id: 'royal', em: '👑', th: 'รถไฟทองคำ VIP', en: 'Royal Gold Express', body: 0xffc400, stripe: 0xb71c1c, roof: 0xffe082, nose: 'flat', vmax: 56, acc: 14, hp: 120 },
+  { id: 'double', em: '🚋', th: 'รถไฟสองชั้น', en: 'Double-Decker Commuter', body: 0x1565ff, stripe: 0xffffff, roof: 0xffffff, nose: 'flat', vmax: 52, acc: 13, hp: 125, dd: true },
 ];
 const LENGTHS = [{ cars: 8, th: 'ยาว 8 ตู้' }, { cars: 10, th: 'ยาวมาก 10 ตู้' }, { cars: 12, th: 'ยาวสุด ๆ 12 ตู้' }];
 // 50 unique survivor abilities (real gameplay effects)
