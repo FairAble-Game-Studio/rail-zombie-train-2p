@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#13203a">
+<title>เกมรถไฟ 3D &amp; ซอมบี้บุก — Rail Explorer &amp; Zombie Train 3D (2P)</title>
+<link rel="icon" href="data:,">
+<link rel="manifest" id="mf">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#13203a;font-family:"Noto Sans Thai","Thonburi","Leelawadee UI","Segoe UI",Tahoma,sans-serif;touch-action:none;overscroll-behavior:none;position:fixed;inset:0;color:#eef5ff}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hidden{display:none!important}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer;border:none;outline:none;color:inherit}
+input{font-family:inherit}
+/* ---------- start menu: panel never scrolls; only #mScroll scrolls; footer with online buttons is pinned ---------- */
+#menu{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(8,16,34,.25),rgba(8,16,34,.55))}
+#mTop{flex:0 0 auto;text-align:center;padding:calc(6px + env(safe-area-inset-top)) 8px 4px;text-shadow:0 2px 8px #000b}
+#mTop h1{margin:0;font-size:22px;line-height:1.15;font-weight:900}
+#mTop h1 b{color:#ffc93c}
+#mTop .sub{font-size:12px;font-weight:700;opacity:.92}
+#panel{flex:1 1 0;min-height:0;margin:4px 6px calc(6px + env(safe-area-inset-bottom));background:#101f38f2;border-radius:18px;padding:6px 8px 7px;display:flex;flex-direction:column;gap:5px;overflow:hidden;box-shadow:0 6px 26px #0008}
+#modes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:0 0 auto}
+#modes button{background:#1b3154;border-radius:11px;padding:5px 2px;font-weight:900;font-size:11.5px;line-height:1.15;border:2.5px solid transparent;min-height:44px}
+#modes button b{display:block;font-size:20px;line-height:1.1}
+#modes button.on{background:#2563b8;border-color:#ffd54a}
+#modes button[data-m="3"].on{background:#8e2424;border-color:#ff8a65}
+#tabs{display:flex;background:#08142a;border-radius:11px;padding:3px;gap:3px;flex:0 0 auto}
+#tabs button{flex:1;background:none;border-radius:8px;padding:6px 2px;font-weight:800;font-size:12.5px;color:#9fb8d0;white-space:nowrap}
+#tabs button.on{background:#2476d8;color:#fff}
+#mScroll{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin}
+.gh{font-size:12px;font-weight:900;margin:2px 2px 4px;color:#ffd35c}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.card{background:#1a3152;border:2.5px solid transparent;border-radius:12px;padding:4px 3px 5px;font-size:11.5px;font-weight:800;line-height:1.2;text-align:center;touch-action:pan-y;min-height:58px}
+.card .em{font-size:27px;display:block;line-height:1.25}
+.card small{display:block;font-size:10px;color:#a9c4e0;font-weight:700}
+.card.on{border-color:#ffd54a;background:#27497a}
+.lrow{display:flex;gap:6px;align-items:center;margin-top:7px;font-size:12.5px;font-weight:900;flex-wrap:wrap}
+.lrow button{background:#1a3152;border-radius:10px;padding:6px 10px;font-weight:900;font-size:13px;border:2px solid transparent}
+.lrow button.on{border-color:#ffd54a;background:#27497a}
+.abil{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;font-size:11px}
+.abil div{background:#1a3152;border-radius:8px;padding:3px 6px;line-height:1.25}
+.abil b{color:#ffe082}
+#mFoot{flex:0 0 auto;display:flex;flex-direction:column;gap:5px;padding-top:2px;border-top:2px solid #ffffff14}
+.row{display:flex;gap:6px}
+.row button{flex:1;border-radius:12px;font-weight:900;white-space:nowrap}
+.big{padding:9px 4px;font-size:15px;background:#1f8a4c;color:#fff;box-shadow:0 3px 0 #0005}
+.sm{padding:8px 3px;font-size:13.5px;background:#2b4a75}
+.sm.or{background:#e07b16;color:#fff;box-shadow:0 3px 0 #0005}
+.sm.re{background:#a83232}
+#bTut{background:#6a3fb5}
+#selInfo{font-size:11px;font-weight:800;text-align:center;color:#cfe3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:720px) and (orientation:portrait){#mTop h1{font-size:19px}#modes button{min-height:40px;padding:3px 2px}#modes button b{font-size:18px}#panel{gap:4px}}
+body.land #mTop{padding:2px 8px 1px}body.land #mTop h1{font-size:16px}body.land #mTop .sub{display:none}
+body.land #panel{margin:2px 6px calc(3px + env(safe-area-inset-bottom));padding:4px 7px 5px;gap:3px}
+body.land #modes button{min-height:30px;padding:2px 2px;font-size:11px}body.land #modes button b{display:inline;font-size:14px;margin-right:3px}
+body.land #tabs button{padding:3px 2px;font-size:12px}
+body.land #mFoot{flex-direction:row;gap:6px}body.land #mFoot .row{flex:1}
+body.land .big{padding:6px 4px;font-size:13.5px}body.land .sm{padding:6px 3px;font-size:12.5px}
+body.land #selInfo{display:none}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;background:#040a16b8;display:flex;align-items:center;justify-content:center;padding:10px}
+.box{background:#12243f;border-radius:18px;padding:14px;width:min(94vw,420px);max-height:94vh;overflow:auto;text-align:center;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 30px #000a}
+.box h2{margin:0;font-size:21px}
+.box .sub{font-size:13px;font-weight:700;color:#bcd4ee}
+.box button{border-radius:12px;padding:9px;font-weight:900;font-size:15px}
+.box .big{background:#1f8a4c}.box .sm{background:#2b4a75}.box .sm.re{background:#a83232}.box .sm.or{background:#e07b16}
+.code{font-size:40px;font-weight:900;letter-spacing:8px;color:#ffd54a}
+#codeIn{font-size:30px;text-align:center;letter-spacing:8px;border-radius:12px;border:2px solid #3b6296;background:#08142a;color:#fff;padding:6px;width:100%;text-transform:uppercase}
+.err{color:#ff8a80;font-weight:800;font-size:13px;min-height:16px}
+.ros{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:14px}
+.ros div{background:#1a3152;border-radius:9px;padding:4px 8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffb300;margin-right:4px}.dot.ok{background:#3ddc97}.dot.bad{background:#ff5252}
+#tutOv .box{text-align:left}#tutOv li{margin:3px 0;font-size:14px;font-weight:700;line-height:1.35}
+/* HUD */
+#hud{position:fixed;inset:0;z-index:20;pointer-events:none}
+.pane{position:absolute;overflow:hidden;pointer-events:none}
+.pane .top{position:absolute;left:6px;top:calc(5px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:3px;background:rgba(6,14,30,.62);border-radius:11px;padding:5px 8px;font-size:12px;font-weight:900;min-width:150px}
+.pane .top .ln{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:4px;font-size:11px}
+.bar span{width:20px}.bar i{flex:1;height:7px;border-radius:4px;background:#ffffff2a;overflow:hidden;display:block;min-width:70px}
+.bar i u{display:block;height:100%;border-radius:4px}
+.bar.fuel i u{background:linear-gradient(90deg,#ffb300,#ffe082)}.bar.rea i u{background:linear-gradient(90deg,#00b0ff,#80f0ff)}.bar.hp i u{background:linear-gradient(90deg,#ff5252,#ff8a80)}
+.pane .msg{position:absolute;left:50%;transform:translateX(-50%);top:34%;width:92%;text-align:center;font-size:17px;font-weight:900;text-shadow:0 2px 6px #000,0 0 12px #000;transition:opacity .3s;opacity:0}
+.pane .msg.show{opacity:1}
+.pane .cnt{position:absolute;left:0;right:0;top:26%;text-align:center;font-size:64px;font-weight:900;color:#ff5252;text-shadow:0 3px 0 #000,0 0 24px #ff1744;display:none}
+.pane .abil{position:absolute;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));background:rgba(40,20,70,.82);border:2px solid #ffd54a;border-radius:12px;padding:4px 10px;font-size:13px;font-weight:900;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis;display:none}
+.pane .team{position:absolute;right:6px;top:calc(46px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px;max-width:46%;font-size:17px}
+.pane .btns{position:absolute;inset:0;pointer-events:none}
+.bt{position:absolute;pointer-events:auto;border-radius:16px;background:rgba(20,40,70,.78);border:2.5px solid #ffffff55;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;color:#fff;touch-action:none;padding:2px}
+.bt.on{filter:brightness(1.45);border-color:#ffd54a}
+.bt.thr{right:10px;bottom:calc(96px + env(safe-area-inset-bottom));width:84px;height:78px;background:rgba(31,138,76,.85);font-size:17px}
+.bt.brk{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:84px;height:78px;background:rgba(168,50,50,.85);font-size:17px}
+.bt.bst{right:102px;bottom:calc(10px + env(safe-area-inset-bottom));width:72px;height:62px;background:rgba(0,131,200,.85)}
+.bt.hrn{left:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:72px;height:62px;background:rgba(224,123,22,.88)}
+.bt.act{left:90px;bottom:calc(10px + env(safe-area-inset-bottom));width:96px;height:62px;background:rgba(106,63,181,.88);font-size:13px}
+.bt.rea{left:10px;bottom:calc(80px + env(safe-area-inset-bottom));width:84px;height:56px;background:rgba(0,151,167,.88);font-size:13px}
+.bt.fir{left:102px;bottom:calc(80px + env(safe-area-inset-bottom));width:84px;height:56px;background:rgba(183,28,28,.9);font-size:13px}
+.bt.cam{right:8px;top:calc(6px + env(safe-area-inset-top));width:46px;height:38px;font-size:18px;border-radius:11px}
+.bt.pau{right:60px;top:calc(6px + env(safe-area-inset-top));width:46px;height:38px;font-size:18px;border-radius:11px}
+.bt.flp{right:112px;top:calc(6px + env(safe-area-inset-top));width:auto;padding:0 8px;height:38px;font-size:13px;border-radius:11px;display:none}
+.pane.p2 .bt.flp{display:flex}
+.pane .pl{position:absolute;left:6px;bottom:calc(146px + env(safe-area-inset-bottom));font-weight:900;font-size:13px;text-shadow:0 1px 4px #000}
+body.split .pane .top{font-size:11px;min-width:120px;padding:3px 6px}
+body.split .bt{font-size:12px}
+body.split .bt.thr,body.split .bt.brk{width:70px;height:60px;font-size:14px}
+body.split .bt.thr{bottom:calc(74px + env(safe-area-inset-bottom))}
+body.split .bt.bst{right:86px;width:60px;height:50px}
+body.split .bt.hrn{width:60px;height:50px}body.split .bt.act{left:76px;width:80px;height:50px}
+body.split .bt.rea{bottom:calc(66px + env(safe-area-inset-bottom));width:70px;height:46px}body.split .bt.fir{left:86px;bottom:calc(66px + env(safe-area-inset-bottom));width:70px;height:46px}
+body.split .pane .abil{top:calc(44px + env(safe-area-inset-top));font-size:11.5px}
+body.split .pane .cnt{font-size:46px}
+body.split.port .pane .pl{bottom:auto;top:calc(60px + env(safe-area-inset-top))}
+#mini{position:absolute;right:8px;bottom:calc(186px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;background:#06101ecc;border:2px solid #ffffff44}
+body.land #mini{width:76px;height:76px;bottom:calc(150px + env(safe-area-inset-bottom))}
+body.split #mini{display:none}
+#flash{position:fixed;inset:0;pointer-events:none;background:#fff;opacity:0;z-index:30}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud"></div><div id="flash"></div>
+<div id="menu">
+  <div id="mTop"><h1>🚆 Rail <b>Explorer</b> &amp; <b>Zombie Train</b> 3D</h1><div class="sub">เกมรถไฟ 3D &amp; ซอมบี้บุก · ขับรถไฟยาว ๆ ผจญภัย 5 โลก · เล่นได้ 2–4 คน</div></div>
+  <div id="panel">
+    <div id="modes"></div>
+    <div id="tabs"><button data-t="tr">🚆 รถไฟ</button><button data-t="wd">🌍 โลก</button><button data-t="tk">🛤️ ราง</button><button data-t="sv">🙋 ความสามารถ</button></div>
+    <div id="mScroll"><div id="grid"></div></div>
+    <div id="selInfo"></div>
+    <div id="mFoot">
+      <div class="row"><button class="big" id="bTut">🎓 คนเล่นมือใหม่</button><button class="big" id="b1p">🤖 เล่น 1 คน</button><button class="big" id="b2p" style="background:#c2410c">👫 2 คนจอเดียว</button></div>
+      <div class="row"><button class="sm or" id="bMake">🌐 สร้างห้องออนไลน์</button><button class="sm or" id="bJoin">🔑 ใส่รหัสห้อง</button></div>
+    </div>
+  </div>
+</div>
+<div class="ov hidden" id="tutOv"><div class="box"><h2>🎓 วิธีเล่นสำหรับมือใหม่</h2><ul>
+<li><b>↑ เร่ง</b> กดค้างเพื่อให้รถไฟวิ่งเร็วขึ้น · <b>↓ เบรก</b> กดค้างเพื่อชะลอหรือหยุด</li>
+<li><b>⚡ บูสต์</b> พุ่งเร็วขึ้นชั่วครู่ (ใช้พลังรีแอกเตอร์)</li>
+<li><b>📯 แตร</b> บีบแตรรถไฟ! ในโหมดซอมบี้ แตรจะผลักซอมบี้กระเด็น</li>
+<li>🧳 ผู้โดยสาร: หยุดที่สถานีเรืองแสงเพื่อรับ-ส่งผู้โดยสาร รับเหรียญ 🪙</li>
+<li>🏁 แข่ง: วิ่งผ่านแผ่นบูสต์สีฟ้า ไปให้ถึงเส้นชัยก่อนใคร</li>
+<li>🧟 ซอมบี้: เติม <b>⛽ น้ำมัน</b> ที่สถานีเติมน้ำมัน และกด <b>⚡ รีแอกเตอร์</b> เพื่อชาร์จไฟ</li>
+<li>🙋 เข้าใกล้ผู้รอดชีวิตที่โบกมือ แล้วกด <b>🙋 รับคน</b> แต่ละคนมีความสามารถพิเศษไม่เหมือนกัน (50 แบบ!)</li>
+<li>🔫 <b>ยิงซอมบี้</b> หรือให้ทีมผู้รอดชีวิตช่วยยิงอัตโนมัติ</li>
+<li>คีย์บอร์ด: P1 ↑/↓, Space บูสต์, H แตร, E รับคน/เติมน้ำมัน, R รีแอกเตอร์, F ยิง · P2 W/S</li>
+</ul><button class="big" id="tutClose">เข้าใจแล้ว ไปเล่นกัน!</button></div></div>
+<div class="ov hidden" id="joinOv"><div class="box"><h2>🔑 เข้าห้องเพื่อน</h2><div class="sub">ใส่รหัสห้อง 4 ตัว · Room Code</div><input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"><div class="err" id="joinErr"></div><button class="big" id="joinGo">เข้าห้อง</button><button class="sm re" id="joinX">ปิด</button></div></div>
+<div class="ov hidden" id="lobby"><div class="box"><div class="sub"><span class="dot" id="netDot"></span>รหัสห้อง · Room Code (2–4 คน)</div><div class="code" id="lbCode">----</div>
+  <div class="row"><button class="sm or" id="lbCopy">📋 คัดลอกรหัส</button><button class="sm or" id="lbLink">🔗 แชร์ลิงก์</button></div>
+  <div class="ros" id="lbRos"></div><div class="sub" id="lbInfo"></div><div class="err" id="lbMsg"></div>
+  <button class="big" id="lbGo">🚀 เริ่มเล่น!</button><button class="sm re" id="lbLeave">🚪 ออกจากห้อง</button></div></div>
+<div class="ov hidden" id="pauseOv"><div class="box"><h2>⏸ พักก่อนนะ</h2><div class="sub" id="pInfo"></div><button class="big" id="pGo">▶ เล่นต่อ</button><button class="sm" id="pFlip">🔄 หมุนจอ P2</button><button class="sm re" id="pMenu">🏠 เมนูหลัก</button></div></div>
+<div class="ov hidden" id="endOv"><div class="box"><h2 id="endTitle">🎉 จบเกม</h2><div class="sub" id="endInfo"></div><button class="big" id="endAgain">🔁 เล่นอีกครั้ง</button><button class="sm re" id="endMenu">🏠 เมนูหลัก</button></div></div>
+<div class="ov hidden" id="rjOv"><div class="box"><h2>🔄 กำลังกลับเข้าห้อง</h2><div class="code" id="rjCode"></div><div class="sub">รอแป๊บนะ เดี๋ยวได้เล่นกับเพื่อนต่อ ไม่ต้องใส่รหัส</div><button class="sm re" id="rjCancel">ยกเลิก (กลับเมนู)</button></div></div>
