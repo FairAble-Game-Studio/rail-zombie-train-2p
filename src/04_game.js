@@ -246,7 +246,10 @@ function finishCheck(t) {
   setTimeout(() => { if (G.state === 'play') endGame(rank === 1 ? '🏆 ชนะเลิศ! อันดับ 1' : '🏁 เข้าเส้นชัย! อันดับ ' + rank + '/' + G.trains.length, t); }, 600);
 }
 function endGame(title, t) {
-  if (G.over) return; G.over = true;
+  if (G.over) return;
+  // never end the game while a local player is inside a supermarket (or in the 3 s grace shield right after)
+  if (G.state === 'play' && G.locals && G.locals.some((x) => x.inMarket || (x.shopGrace || 0) > 0) && /ซอมบี้/.test(String(title))) return;
+  G.over = true;
   $('endTitle').textContent = title;
   const x = t || G.locals[0];
   $('endInfo').textContent = '🪙 ' + x.coins + ' · ⭐ ' + x.stars + ' · คะแนน ' + Math.round(x.score) + (G.mode === 3 ? ' · 🙋 ผู้รอดชีวิต ' + x.surv.length + ' คน · 🧟 กำจัด ' + Math.round(x.score / 10) : ' · 🧳 ผู้โดยสาร ' + x.pax);

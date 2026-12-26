@@ -1,6 +1,6 @@
 // network-first with instant cache fallback: online players always get the newest build on the first load,
 // and offline play still works from the cache.
-const CACHE = 'fairable-rail-zombie-train-2p-v5';
+const CACHE = 'fairable-rail-zombie-train-2p-v6';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('fairable-rail-zombie-train-2p-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

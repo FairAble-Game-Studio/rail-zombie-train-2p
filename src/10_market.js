@@ -11,7 +11,17 @@ const MKT_ITEMS = [
 ];
 const MKT_HW = 13, MKT_ZF = 11, MKT_ZB = -13; // interior bounds
 // solo/local: time fully frozen while ANY local player is shopping
-function marketFrozen() { return G.play !== 'online' && G.state === 'play' && G.locals.some((t) => t.inMarket); }
+// other human players present in an online room? (remote trains, or roster entries other than me)
+function marketOnlineOthers() {
+  if (G.play !== 'online') return false;
+  if (G.trains.some((t) => t.remote)) return true;
+  try { if (typeof NET !== 'undefined' && NET.ros && NET.ros.length > 1) return true; } catch (e) {}
+  return false;
+}
+// ⏸️ complete time freeze while ANY local player is shopping: 1P, 2P split-screen, AND a solo online room
+function marketFrozen() { return G.state === 'play' && G.locals.some((t) => t.inMarket) && !marketOnlineOthers(); }
+// a train that zombies must never touch: shopping, or inside the 3 s post-shopping grace shield
+function trainSafe(t) { return !!t && (!!t.inMarket || (t.shopGrace || 0) > 0 || !!t.remoteShop); }
 function marketAny() { return G.locals.some((t) => t.inMarket); }
 
 // ---------------- INTERIOR ----------------
@@ -169,7 +179,9 @@ function enterMarket(p) {
   const t = G.locals[p]; if (!t || G.state !== 'play' || t.inMarket || G.over) return;
   if (typeof CAB !== 'undefined' && CAB[p] && CAB[p].on) exitCabin(p);
   buildMarketInterior();
-  t.inMarket = true; t.v = 0;
+  t.inMarket = true; t.v = 0; t.shopGrace = 0;
+  t.shopSnap = { hp: t.hp, fuel: t.fuel, food: t.food, reactor: t.reactor };
+  marketSyncNow();
   INPUT[p].thr = false; INPUT[p].brk = false;
   const M = MKT[p] = { t, x: 0, z: MKT_ZF - 2.2, yaw: Math.PI, jx: 0, jy: 0, phase: 0, moving: false, camOk: false, msgT: 0, bought: [] };
   M.avatar = cutePerson(1 + p, 'player', false); M.avatar.scale.setScalar(0.9); MKT_GROUP.add(M.avatar);
@@ -179,7 +191,11 @@ function enterMarket(p) {
 }
 function exitMarket(p) {
   const M = MKT[p]; if (!M) return;
-  const t = M.t; t.inMarket = false;
+  const t = M.t; t.inMarket = false; t.shopSnap = null;
+  // 🛡️ 3-second post-shopping safe grace shield + push nearby zombies slightly back
+  t.shopGrace = 3.0;
+  marketPushZombies(t);
+  marketSyncNow();
   if (M.avatar && M.avatar.parent) M.avatar.parent.remove(M.avatar);
   const pane = mktPane(p); if (pane) pane.classList.remove('mkt');
   cams[p].near = 0.5; cams[p].updateProjectionMatrix(); if (typeof camState !== 'undefined') camState[p].ok = false;
@@ -258,13 +274,36 @@ tutTick = function () { _mktTutTick(); marketFrame(); };
 const _mktClearGame = clearGame;
 clearGame = function () {
   for (let p = 0; p < 2; p++) { const M = MKT[p]; if (M && M.avatar && M.avatar.parent) M.avatar.parent.remove(M.avatar); MKT[p] = null; }
-  for (const t of G.trains) t.inMarket = false;
+  for (const t of G.trains) { t.inMarket = false; t.shopGrace = 0; t.shopSnap = null; t.remoteShop = false; }
   document.querySelectorAll('.pane.mkt').forEach((e) => e.classList.remove('mkt'));
   _mktClearGame();
 };
 // online: only the shopping player's own train is held still (the shared world keeps running for others)
 const _mktUpdateTrain = updateTrain;
-updateTrain = function (t, dt) { if (t.inMarket) { t.v = 0; updateTrainPose(t); return; } _mktUpdateTrain(t, dt); };
+updateTrain = function (t, dt) {
+  if (t.inMarket) {
+    t.v = 0;
+    // belt & braces: while shopping nothing may reduce this train's HP / fuel / food / reactor
+    const s = t.shopSnap; if (s) { if (t.hp < s.hp) t.hp = s.hp; if (t.fuel < s.fuel) t.fuel = s.fuel; if (t.food != null && s.food != null && t.food < s.food) t.food = s.food; if (t.reactor < s.reactor) t.reactor = s.reactor; }
+    updateTrainPose(t); return;
+  }
+  _mktUpdateTrain(t, dt);
+  if ((t.shopGrace || 0) > 0) t.shopGrace = Math.max(0, t.shopGrace - dt);
+};
+function marketPushZombies(t) {
+  if (!t || !G.zombies) return;
+  const L = trainLen(t);
+  for (const z of G.zombies) {
+    if (z.dead) continue;
+    const rel = wrapDelta(z.s - t.s);
+    if (rel < 30 && rel > -L - 30) { z.s = wrapS(rel >= -L / 2 ? t.s + 32 : t.s - L - 32); z.frozen = Math.max(z.frozen || 0, 3.0); }
+  }
+}
+function marketSyncNow() { try { if (G.play === 'online' && G.state === 'play') { netT = 0; netTick(0.2); } } catch (e) {} }
+// while shopping, keep the safety snapshot current if the player BOUGHT something (values went up)
+function marketSnapRefresh() { for (const t of G.locals) { if (t.inMarket && t.shopSnap) { const s = t.shopSnap; s.hp = Math.max(s.hp, t.hp); s.fuel = Math.max(s.fuel, t.fuel); if (t.food != null) s.food = Math.max(s.food == null ? 0 : s.food, t.food); s.reactor = Math.max(s.reactor, t.reactor); } } }
+const _mktMarketFrame = marketFrame;
+marketFrame = function () { marketSnapRefresh(); _mktMarketFrame(); };
 setTimeout(() => { Object.assign(window.__rail, {
   markets: () => (FEATURES.markets || []).map((m) => r2(m.s)),
   market: (p) => { const M = MKT[p || 0]; const t = G.locals[p || 0] || {}; return { inMarket: !!t.inMarket, frozen: marketFrozen(), x: M ? r2(M.x) : null, z: M ? r2(M.z) : null, bought: M ? M.bought.slice() : [], btn: (() => { const b = document.querySelector('.pane[data-p="' + (p || 0) + '"] .mktbtn'); return !!b && b.style.display === 'flex'; })() }; },

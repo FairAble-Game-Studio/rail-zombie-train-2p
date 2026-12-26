@@ -70,7 +70,7 @@ function updateZombies(dt) {
     if (z.dead) { z.dead += dt; z.mesh.scale.multiplyScalar(1 - dt * 0.8); if (z.dead > 1.2) { removeZombie(z); G.zombies.splice(i, 1); } continue; }
     // choose nearest train (by distance along track to its body)
     let best = null, bd = 1e9, brel = 0;
-    for (const t of G.trains) { const rel = wrapDelta(z.s - t.s); const body = rel > 0 ? rel : Math.max(0, -rel - trainLen(t)); if (body < bd) { bd = body; best = t; brel = rel; } }
+    for (const t of G.trains) { if (typeof trainSafe === 'function' && trainSafe(t)) continue; const rel = wrapDelta(z.s - t.s); const body = rel > 0 ? rel : Math.max(0, -rel - trainLen(t)); if (body < bd) { bd = body; best = t; brel = rel; } }
     z.target = best;
     let slowF = 1;
     if (best) { slowF = 1 - clamp(buff(best, 'ice') + buff(best, 'light') * 0.5, 0, 0.6); }
@@ -83,7 +83,7 @@ function updateZombies(dt) {
       z.lat += clamp(wantLat - z.lat, -6 * dt, 6 * dt);
       // contact damage when alongside and train is slow
       const alongside = brel <= 3 && brel >= -trainLen(best) - 3 && Math.abs(z.lat - laneOffset(best.lane)) < 5;
-      if (alongside && best.v < 14 && !best.remote) {
+      if (alongside && best.v < 14 && !best.remote && !(typeof trainSafe === 'function' && trainSafe(best))) {
         const shield = clamp(buff(best, 'shield') + buff(best, 'wall'), 0, 0.7);
         const dmg = dt * (best.v < 3 ? 2.2 : 1.0) * (1 - shield) * (G.time < 12 ? 0.3 : 1);
         best.hp -= dmg; best.dmgT = 0.3;
@@ -97,6 +97,7 @@ function updateZombies(dt) {
   }
   for (const t of G.trains) {
     if (t.remote) continue;
+    if (typeof trainSafe === 'function' && trainSafe(t)) { if (t.inMarket && t.shopSnap && t.hp < t.shopSnap.hp) t.hp = t.shopSnap.hp; continue; }
     if (t.hp <= 0 && !t.dead) { t.dead = true; t.hp = 0; if (t.kind === 'local') endGame('🧟 รถไฟถูกซอมบี้ยึด! ลองใหม่อีกครั้งนะ', t); }
     survivorAbilities(t, dt);
   }

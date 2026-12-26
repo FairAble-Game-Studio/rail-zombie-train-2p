@@ -61,7 +61,7 @@ function handleNet(m) {
     renderLobby(); if (m.st && G.state !== 'play' && NET.cfg) beginOnline(NET.cfg);
   } else if (m.t === 'full') { if (m.to === NET.id) $('lbMsg').textContent = 'ห้องเต็มแล้ว (4 คน)'; }
   else if (m.t === 'start') { if (NET.isHost) return; NET.ros = m.ros || NET.ros; NET.cfg = m.cfg; beginOnline(m.cfg); }
-  else if (m.t === 'st') { const t = G.trains.find((x) => x.id === m.from); if (t) { t.netS = m.s; t.netV = m.v; t.coins = m.c || 0; } }
+  else if (m.t === 'st') { const t = G.trains.find((x) => x.id === m.from); if (t) { t.netS = m.s; t.netV = m.v; t.coins = m.c || 0; t.remoteShop = !!m.im; t.inMarket = !!m.im; } }
   else if (m.t === 'bye') { if (NET.isHost) { NET.ros = NET.ros.filter((x) => x.id !== m.from); sendLobby(); renderLobby(); } }
 }
 function beginOnline(cfg) {
@@ -71,7 +71,7 @@ function beginOnline(cfg) {
 let netT = 0;
 function netTick(dt) {
   if (G.play !== 'online' || G.state !== 'play') return; netT -= dt; if (netT > 0) return; netT = 0.1;
-  const t = G.locals[0]; if (t) netSend({ t: 'st', s: r2(t.s), v: r2(t.v), c: t.coins });
+  const t = G.locals[0]; if (t) netSend({ t: 'st', s: r2(t.s), v: r2(t.v), c: t.coins, im: (t.inMarket || (t.shopGrace || 0) > 0) ? 1 : 0 });
 }
 function bootRejoin() {
   const url = new URLSearchParams(location.search).get('room');
